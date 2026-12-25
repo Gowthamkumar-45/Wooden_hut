@@ -24,7 +24,7 @@ const PrivacyPolicy = () => {
       <section className="legal-hero">
         <span className="legal-eyebrow">Legal</span>
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Last updated: September 24, 2026</p>
+        <p className="legal-updated">Last updated: December 25, 2026</p>
       </section>
 
       <div className="legal-body">
@@ -57,6 +57,7 @@ const PrivacyPolicy = () => {
             <h3>Information collected automatically</h3>
             <ul>
               <li><strong>Basic visit analytics:</strong> we record the page you visited and a one-way, anonymized (hashed) version of your IP address, purely to understand traffic to our site. This hashed value cannot be reversed to identify you or your actual IP address.</li>
+              <li><strong>Analytics and advertising cookies:</strong> through Google Tag Manager, we use tools such as Google Analytics and Google Ads, which set cookies and collect information like the pages you view, your device and browser type, your approximate location, and the website or ad that brought you to us. See <a href="#cookies">Cookies & Local Storage</a> below.</li>
             </ul>
           </section>
 
@@ -68,6 +69,7 @@ const PrivacyPolicy = () => {
               <li>Connect you with the correct branch (Coimbatore or Tanjavur) for your requirement;</li>
               <li>Review and publish customer testimonials, with your name as submitted;</li>
               <li>Understand which pages and products are most useful to visitors, so we can improve the website;</li>
+              <li>Measure how well our online advertising works;</li>
               <li>Meet legal or regulatory obligations where applicable.</li>
             </ul>
             <p>We do not sell, rent, or trade your personal information to third parties.</p>
@@ -88,7 +90,15 @@ const PrivacyPolicy = () => {
           <section id="cookies" className="legal-section">
             <h2>4. Cookies & Local Storage</h2>
             <p>
-              We do not use advertising or tracking cookies. Our website stores a small amount of data
+              Our website uses Google Tag Manager to load analytics and advertising tools, such as
+              Google Analytics and Google Ads. These tools set cookies in your browser to help us
+              understand how visitors find and use our site, and to measure how well our ads work. You
+              can block or delete cookies at any time from your browser settings, and you can opt out of
+              Google Analytics with Google's{' '}
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">opt-out browser add-on</a>.
+            </p>
+            <p>
+              Our website also stores a small amount of data
               in your browser's local storage purely to make the site feel faster — for example, caching
               the product list you last viewed so it loads instantly on your next visit. This data stays
               on your own device, is not sent to us, and can be cleared at any time from your browser
@@ -103,6 +113,7 @@ const PrivacyPolicy = () => {
               <li><strong>Our branch teams</strong> (Coimbatore and Tanjavur) — to respond to your enquiries;</li>
               <li><strong>Service providers</strong> who host our website and database, and who are bound to keep it confidential;</li>
               <li><strong>Google Maps</strong> — our Contact and Home pages embed a Google Map to show our branch locations; this is subject to Google's own privacy policy;</li>
+              <li><strong>Google Analytics and Google Ads</strong> — the analytics and advertising tools described in section 4 send visit information to Google, subject to Google's own privacy policy;</li>
               <li>Where required by law, court order, or to protect our legal rights.</li>
             </ul>
           </section>
