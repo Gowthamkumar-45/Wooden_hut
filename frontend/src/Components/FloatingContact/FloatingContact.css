@@ -1,6 +1,6 @@
 .sticky-contact-wrapper {
   position: fixed;
-  bottom: 110px; /* Positioned above the teardrop icon */
+  bottom: 40px;
   right: 40px;
   display: flex;
   flex-direction: column;
@@ -78,24 +78,6 @@
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
 
-/* HIDE DEFAULT FRESHWORKS LAUNCHER FALLBACK */
-#freshworks-frame, 
-.fc-launcher, 
-#fc_frame {
-  display: block !important;
-  transform: scale(0.80) !important; /* Shrinks the teardrop to match your buttons */
-  transform-origin: bottom right !important;
-  right: 33px !important; /* Aligns with the buttons above */
-  bottom: 40px !important; 
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-}
-
-#freshworks-frame:hover, 
-.fc-launcher:hover, 
-#fc_frame:hover {
-  transform: scale(0.9) translateY(-5px) !important;
-}
-
 .contact-bubble-btn {
   width: 45px;
   height: 45px;
@@ -146,20 +128,10 @@
 /* Mobile Adjustments */
 @media (max-width: 768px) {
   .sticky-contact-wrapper {
-    bottom: 85px; /* Adjusted for larger button size */
+    bottom: 20px;
     right: 18px;
     gap: 15px;
     z-index: 1000000;
-  }
-
-  /* Force Freshchat to align visually with the buttons above */
-  #freshworks-frame, 
-  .fc-launcher, 
-  #fc_frame {
-    bottom: 15px !important;
-    right: 12px !important;
-    transform: scale(0.95) !important; /* Increased scale for better visibility */
-    transform-origin: bottom right !important;
   }
 
   .contact-bubble-btn {
@@ -178,12 +150,5 @@
   .contact-bubble-btn:hover {
     transform: none !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
-  }
-
-  #freshworks-frame:hover, 
-  .fc-launcher:hover, 
-  #fc_frame:hover {
-    transform: scale(0.95) !important;
-    transform-origin: bottom right !important;
   }
 }
