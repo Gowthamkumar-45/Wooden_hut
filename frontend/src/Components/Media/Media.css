@@ -47,10 +47,11 @@
     background: rgba(0, 0, 0, 0.4);
     /* CINEMATIC DIMMING */
     z-index: 2;
+    opacity: 0.8;
 }
 
-/* The hero photo is bright, so it needs a deeper shade than the shared
-   .video-overlay (also used on the Furniture Making page) gives. */
+/* The hero photo is bright, so it needs a deeper shade than the plain
+   .video-overlay gives. */
 .media-hero .video-overlay {
     background: linear-gradient(180deg,
         rgba(var(--shade-rgb), 0.45) 0%,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Spin } from 'antd';
 import { SITE_CONTENT } from '../../constants/content';
+import ProcessVideos from './ProcessVideos';
 import './Media.css';
 
 const Media = () => {
@@ -167,6 +168,9 @@ const Media = () => {
                     )}
                 </div>
             </section>
+
+            {/* FURNITURE MAKING VIDEOS (from Admin → Making Videos) */}
+            <ProcessVideos />
         </div>
     );
 };

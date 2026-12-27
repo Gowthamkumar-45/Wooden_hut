@@ -7,6 +7,9 @@ venv/
 db.sqlite3
 staticfiles/
 media/
+# media/ is for uploaded files, but on macOS (case-insensitive) it also matches
+# this source folder, silently leaving new files in it out of commits.
+!frontend/src/Components/Media/
 
 # Node
 node_modules/
