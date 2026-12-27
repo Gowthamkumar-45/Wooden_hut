@@ -59,7 +59,7 @@ const CategoryPage = () => {
 
   const categoryInfo = categoryData[resolvedSlug] || categoryData[dbCategorySlug] || {
     name: 'Fine Furniture',
-    accentName: 'Woodenhut',
+    accentName: SITE_CONTENT.brand.name,
     heroImage: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1600&q=80&fit=crop',
     label: 'Timeless Crafts',
     description: 'Bespoke wooden furniture designed for those who appreciate pure craftsmanship.'

@@ -229,6 +229,15 @@ export const categoryData = {
     description: 'Solid wood photo frames finished by hand, made to hold the moments that matter most.',
     products: []
   },
+  // KALYANAM SEERVARISAI
+  'kalyanam-seervarisai': {
+    name: 'Kalyanam Seervarisai',
+    accentName: 'Traditional',
+    heroImage: '/marutham/seervarisai.jpg',
+    label: 'Wedding Furniture',
+    description: 'Complete wedding furniture sets in solid teak — cots, bureaus, dressing tables, pooja units and more, made to bless a new home.',
+    products: []
+  },
   'doors': {
     name: 'Doors',
     accentName: 'Grand Entrance',

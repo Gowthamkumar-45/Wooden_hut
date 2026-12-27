@@ -50,9 +50,9 @@ const TermsConditions = () => {
           <section id="about-us" className="legal-section">
             <h2>1. About Us</h2>
             <p>
-              Wooden Hut is a manufacturer and retailer of solid teak wood furniture — sofas, dining
+              {SITE_CONTENT.brand.fullName} is a manufacturer and retailer of solid teak wood furniture — sofas, dining
               sets, beds, doors &amp; windows, and more — handcrafted at our facilities in Tamil Nadu,
-              India. We operate two branches:
+              India. Our branch:
             </p>
             <ul>
               {SITE_CONTENT.locations.map((loc) => (
@@ -66,7 +66,7 @@ const TermsConditions = () => {
             <p>
               This website is an informational catalogue of our products and craftsmanship. It is
               provided for you to browse our collections, read customer reviews, and get in touch with
-              the branch nearest to you. You agree to use this website only for lawful purposes and not
+              our team. You agree to use this website only for lawful purposes and not
               to misuse it — for example, by attempting to interfere with its normal operation or
               accessing data you're not authorized to see.
             </p>
@@ -83,7 +83,7 @@ const TermsConditions = () => {
             <p>
               We do not display fixed prices on this website. Pricing, available finishes, customization
               options, and stock availability are confirmed directly with our team once you enquire —
-              over WhatsApp, phone, or in person at either showroom.
+              over WhatsApp, phone, or in person at our showroom.
             </p>
           </section>
 
@@ -102,7 +102,7 @@ const TermsConditions = () => {
             <h2>5. Payments</h2>
             <p>
               This website does not process any payments or store payment information. Any payment for
-              products or services is arranged directly between you and the branch you are dealing with,
+              products or services is arranged directly between you and our branch,
               outside of this website.
             </p>
           </section>
@@ -140,7 +140,7 @@ const TermsConditions = () => {
             <h2>9. Intellectual Property</h2>
             <p>
               All content on this website — including our logo, product photography, text, and design —
-              is the property of Wooden Hut or used with permission, and is protected by applicable
+              is the property of {SITE_CONTENT.brand.fullName} or used with permission, and is protected by applicable
               intellectual property laws. You may not reproduce, distribute, or use our content
               commercially without our written permission.
             </p>
@@ -159,7 +159,7 @@ const TermsConditions = () => {
             <h2>11. Limitation of Liability</h2>
             <p>
               We make reasonable efforts to keep this website accurate and available, but it is provided
-              "as is" without warranties of any kind. To the extent permitted by law, Wooden Hut is not
+              "as is" without warranties of any kind. To the extent permitted by law, {SITE_CONTENT.brand.fullName} is not
               liable for any indirect or consequential loss arising from your use of this website. This
               does not limit any rights you have under applicable consumer protection law.
             </p>

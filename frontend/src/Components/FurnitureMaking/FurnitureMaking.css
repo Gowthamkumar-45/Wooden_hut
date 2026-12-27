@@ -57,7 +57,7 @@
 }
 
 .slide-label {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     color: var(--white);
     font-size: 18px;
     margin-bottom: 12px;
@@ -69,7 +69,7 @@
     line-height: 1.1;
     color: var(--white);
     font-weight: 700;
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
 }
 
 .slider-dots {
@@ -118,7 +118,7 @@
     top: 0;
     width: 1px;
     height: 100%;
-    background: rgba(196, 149, 58, 0.4);
+    background: rgba(var(--gold-rgb), 0.4);
     transform: translateX(-50%);
 }
 
@@ -162,7 +162,7 @@
 }
 
 .process-main-title {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 54px;
     font-weight: 500;
     color: var(--brown-deep);
@@ -173,7 +173,7 @@
 }
 
 .process-main-title em {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-style: italic;
     font-weight: 600;
     color: var(--gold);
@@ -274,8 +274,8 @@
 
 .step-number {
     font-size: 64px;
-    font-family: 'Cormorant Garamond', serif;
-    color: rgba(196, 149, 58, 0.2);
+    font-family: var(--font-display);
+    color: rgba(var(--gold-rgb), 0.2);
     font-weight: 400;
 }
 
@@ -364,7 +364,7 @@
     border: 5px solid var(--white);
     border-radius: 50%;
     transform: translate(-50%, 0);
-    box-shadow: 0 0 0 10px rgba(196, 149, 58, 0.05);
+    box-shadow: 0 0 0 10px rgba(var(--gold-rgb), 0.05);
     z-index: 20;
 }
 

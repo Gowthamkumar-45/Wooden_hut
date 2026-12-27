@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import Header from './Components/Header/Header';
 import Home from './Components/Home/Home';
 import CategoryPage from './Components/CategoryPage/CategoryPage';
 import ProductDetail from './Components/ProductDetail/ProductDetail';
@@ -11,6 +10,10 @@ import Contact from './Components/Contact/Contact';
 import SearchResults from './Components/SearchResults/SearchResults';
 import Footer from './Components/Footer/Footer';
 import FloatingContact from './Components/FloatingContact/FloatingContact';
+import MHeader from './Components/Marutham/MHeader';
+import MHome from './Components/Marutham/MHome';
+import MFooter from './Components/Marutham/MFooter';
+import { CURRENT_SITE } from './constants/sites';
 
 import About from './Components/About/About';
 import PrivacyPolicy from './Components/Legal/PrivacyPolicy';
@@ -29,6 +32,13 @@ import UserManager from './Components/Admin/UserManager/UserManager';
 
 import Dashboard from './Components/Admin/Dashboard/Dashboard';
 import AdminLayout from './Components/Admin/Layout/AdminLayout';
+
+// Both storefronts share one header (MHeader, in each site's colours).
+// Marutham has its own home page and footer; every other page is shared by
+// both storefronts and picks up the site's colours and fonts from theme.css.
+const IS_MARUTHAM = CURRENT_SITE.id === 'marutham';
+const SiteHome = IS_MARUTHAM ? MHome : Home;
+const SiteFooter = IS_MARUTHAM ? MFooter : Footer;
 
 function AppContent() {
   const location = useLocation();
@@ -88,10 +98,10 @@ function AppContent() {
 
   return (
     <>
-      {!isLoginPage && !isAdminRoute && <Header />}
+      {!isLoginPage && !isAdminRoute && <MHeader />}
       <Routes>
         {/* If Admin is logged in AND NOT in preview mode, redirect to Admin area */}
-        <Route path="/" element={isAdmin && !isPreview ? <Navigate to="/admin/dashboard" /> : <Home />} />
+        <Route path="/" element={isAdmin && !isPreview ? <Navigate to="/admin/dashboard" /> : <SiteHome />} />
         
         <Route path="/about" element={<About />} />
         <Route path="/category/:categoryId" element={<CategoryPage />} />
@@ -130,7 +140,7 @@ function AppContent() {
           )
         } />
       </Routes>
-      {!isLoginPage && !isAdminRoute && <Footer />}
+      {!isLoginPage && !isAdminRoute && <SiteFooter />}
       {!isLoginPage && !isAdminRoute && <FloatingContact />}
     </>
   );

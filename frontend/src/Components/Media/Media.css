@@ -10,14 +10,13 @@
     min-height: 100vh;
 }
 
-/* VIDEO HERO SECTION */
+/* HERO SECTION */
 .media-hero {
     position: relative;
     height: 100vh;
     width: 100%;
     overflow: hidden;
     background: #000;
-    /* SOLID BASE FOR VIDEO */
 }
 
 .video-hero-container {
@@ -29,7 +28,7 @@
     /* ENSURE CHILDREN LIKE VIDEO ARE VISIBLE */
 }
 
-.background-video {
+.media-hero-image {
     position: absolute;
     top: 0;
     left: 0;
@@ -37,7 +36,6 @@
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    /* POSITIONED ABOVE CONTAINER BASE */
 }
 
 .video-overlay {
@@ -49,6 +47,19 @@
     background: rgba(0, 0, 0, 0.4);
     /* CINEMATIC DIMMING */
     z-index: 2;
+}
+
+/* The hero photo is bright, so it needs a deeper shade than the shared
+   .video-overlay (also used on the Furniture Making page) gives. */
+.media-hero .video-overlay {
+    background: linear-gradient(180deg,
+        rgba(var(--shade-rgb), 0.45) 0%,
+        rgba(var(--shade-rgb), 0.62) 50%,
+        rgba(var(--shade-rgb), 0.5) 100%);
+}
+
+.media-hero .hero-content {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
 }
 
 .hero-content {
@@ -73,7 +84,7 @@
 }
 
 .hero-title {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 68px !important;
     font-weight: 300;
     margin-bottom: 30px;
@@ -81,7 +92,7 @@
 }
 
 .hero-title em {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-display);
     font-style: italic;
     color: var(--gold);
 }
@@ -107,14 +118,14 @@
 }
 
 .section-title {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 35px;
     color: var(--brown-deep);
     margin-bottom: 18px;
 }
 
 .section-title em {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-display);
     font-style: italic;
     color: var(--gold);
 }
@@ -247,7 +258,7 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 15px;
-    box-shadow: 0 4px 15px rgba(196, 149, 58, 0.4);
+    box-shadow: 0 4px 15px rgba(var(--gold-rgb), 0.4);
 }
 
 .media-title {
@@ -275,13 +286,6 @@
 @media (max-width: 968px) {
     .media-hero {
         height: 85vh !important;
-        background-image: url('https://images.unsplash.com/photo-1542621334-a254cf47733d?q=80&w=2000');
-        background-size: cover;
-        background-position: center;
-    }
-
-    .background-video {
-        display: none !important;
     }
 
     .hero-content {

@@ -99,8 +99,8 @@
 
   .product-card {
     border-radius: 8px !important;
-    box-shadow: 0 12px 30px rgba(44, 26, 14, 0.08) !important;
-    border: 1px solid rgba(196, 149, 58, 0.1) !important;
+    box-shadow: 0 12px 30px rgba(var(--brown-deep-rgb), 0.08) !important;
+    border: 1px solid rgba(var(--gold-rgb), 0.1) !important;
   }
 
   .product-image-container {
@@ -181,7 +181,7 @@
 }
 
 .category-title {
-  font-family: 'Cormorant Garamond', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(52px, 6vw, 92px);
   font-weight: 300 !important;
   margin-bottom: 28px;
@@ -193,7 +193,7 @@
 }
 
 .category-title em {
-  font-family: 'Cormorant Garamond', serif !important;
+  font-family: var(--font-display) !important;
   font-weight: 400 !important;
   font-style: italic !important;
   color: var(--gold-light);
@@ -321,7 +321,7 @@
   position: absolute;
   top: 24px;
   left: 24px;
-  background: rgba(44, 26, 14, 0.85);
+  background: rgba(var(--brown-deep-rgb), 0.85);
   color: var(--gold-light);
   padding: 6px 14px;
   font-size: 10px;
@@ -355,7 +355,7 @@
 }
 
 .product-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: 28px;
   font-weight: 400;
   color: var(--brown-deep);
@@ -377,7 +377,7 @@
   flex-direction: column;
   gap: 12px;
   padding-top: 24px;
-  border-top: 1px solid rgba(196, 149, 58, 0.12);
+  border-top: 1px solid rgba(var(--gold-rgb), 0.12);
 }
 
 .product-btn {
@@ -386,7 +386,7 @@
   justify-content: center !important;
   gap: 12px !important;
   text-decoration: none !important;
-  font-family: "Jost", sans-serif !important;
+  font-family: var(--font-body) !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.16em !important;
@@ -451,7 +451,7 @@
 }
 
 .no-products h3 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: 36px;
   font-weight: 400;
   color: var(--brown-deep);
@@ -469,7 +469,7 @@
 .back-home-minimal {
   display: inline-block;
   text-decoration: none;
-  font-family: 'Jost', sans-serif;
+  font-family: var(--font-body);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.3em;
@@ -486,5 +486,5 @@
   color: var(--gold-light);
   border-color: var(--brown-deep);
   transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(44, 26, 14, 0.12);
+  box-shadow: 0 10px 30px rgba(var(--brown-deep-rgb), 0.12);
 }

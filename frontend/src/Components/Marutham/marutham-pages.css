@@ -1,0 +1,46 @@
+/* Marutham polish for the shared inner pages (category, search, product,
+ * reviews, contact). Their colours and fonts already come from theme.css;
+ * this only rounds cards and buttons so they match the Marutham home page.
+ * The shared stylesheets use !important heavily, hence the same here — all
+ * of it scoped to the Marutham storefront.
+ */
+
+html[data-site="marutham"] :is(.product-card, .related-card, .testimonial-card) {
+  border-radius: 18px !important;
+  overflow: hidden;
+  border: 1px solid var(--mt-line) !important;
+  box-shadow: none !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+html[data-site="marutham"] :is(.product-card, .related-card):hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mt-shadow) !important;
+}
+
+html[data-site="marutham"] :is(
+  .product-btn,
+  .related-btn,
+  .submit-review-btn,
+  .view-all-reviews-btn,
+  .retry-btn,
+  .search-action-btn,
+  .contact-submit-btn,
+  .product-actions-row .whatsapp-btn
+) {
+  border-radius: 999px !important;
+  font-family: var(--mt-body) !important;
+}
+
+html[data-site="marutham"] :is(.main-image-wrap, .thumbnail-strip img, .hero-visual img, .map-holder, .photo-item, .location-card) {
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+
+html[data-site="marutham"] .form-card {
+  border-radius: 24px !important;
+}
+
+html[data-site="marutham"] .contact-page :is(.ant-input, .ant-input-affix-wrapper, .ant-select-selector, textarea.ant-input) {
+  border-radius: 12px !important;
+}

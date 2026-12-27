@@ -133,6 +133,9 @@ const Home = () => {
             phone: '',
             email: '',
             service: '',
+            // Each storefront has one branch, so enquiries are tagged with it
+            // automatically instead of asking the customer.
+            branch: SITE_CONTENT.locations[0].name,
             message: ''
         }
     });
@@ -446,23 +449,6 @@ const Home = () => {
                                         <Option value="Dining Table">Dining Table</Option>
                                         <Option value="Wood Finishing">Wood Finishing</Option>
                                         <Option value="Other">Other</Option>
-                                    </Select>
-                                )}
-                            />
-                        </Form.Item>
-
-                        <Form.Item
-                            label="Nearest Branch"
-                            validateStatus={errors.branch ? "error" : ""}
-                            help={errors.branch?.message}
-                        >
-                            <Controller
-                                name="branch"
-                                control={control}
-                                render={({ field }) => (
-                                    <Select {...field} placeholder="Select your nearest branch" size="large">
-                                        <Option value="Coimbatore">Coimbatore</Option>
-                                        <Option value="Tanjavur">Tanjavur</Option>
                                     </Select>
                                 )}
                             />

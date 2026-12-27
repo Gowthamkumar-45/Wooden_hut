@@ -9,7 +9,7 @@
 .reviews-page {
     background: var(--cream);
     height: 100%;
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
 }
 
 .reviews-hero {
@@ -39,33 +39,33 @@
     font-size: 13px;
     letter-spacing: 5px;
     text-transform: uppercase;
-    color: #C4953A;
+    color: rgb(var(--gold-rgb));
     /* Explicit gold */
     margin-bottom: 24px;
     font-weight: 600;
 }
 
 .reviews-hero .hero-title {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 68px;
     font-weight: 500;
-    color: #2C1A0E;
+    color: rgb(var(--brown-deep-rgb));
     /* Dark brown */
     line-height: 1.1;
     margin-bottom: 32px;
 }
 
 .hero-title em {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-display);
     font-style: italic;
-    color: #C4953A;
+    color: rgb(var(--gold-rgb));
     /* Explicit gold */
     font-weight: 700;
 }
 
 .hero-desc {
     font-size: 18px;
-    color: #53402f !important;
+    color: rgb(var(--brown-soft-rgb)) !important;
     /* Darker brown-grey for readability */
     max-width: 500px;
     line-height: 1.8;
@@ -97,7 +97,7 @@
     display: flex;
     flex-direction: column;
     z-index: 5;
-    box-shadow: 0 10px 30px rgba(196, 149, 58, 0.3);
+    box-shadow: 0 10px 30px rgba(var(--gold-rgb), 0.3);
 }
 
 .experience-badge strong {
@@ -165,7 +165,7 @@
     font-size: 24px;
     color: var(--brown-deep);
     margin-bottom: 10px;
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
 }
 
 .rev-product {

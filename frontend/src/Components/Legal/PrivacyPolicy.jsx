@@ -66,7 +66,7 @@ const PrivacyPolicy = () => {
             <p>We use the information we collect to:</p>
             <ul>
               <li>Respond to your enquiries and follow up on product interest;</li>
-              <li>Connect you with the correct branch (Coimbatore or Tanjavur) for your requirement;</li>
+              <li>Connect you with our {SITE_CONTENT.locations[0].branchName} team for your requirement;</li>
               <li>Review and publish customer testimonials, with your name as submitted;</li>
               <li>Understand which pages and products are most useful to visitors, so we can improve the website;</li>
               <li>Measure how well our online advertising works;</li>
@@ -110,7 +110,7 @@ const PrivacyPolicy = () => {
             <h2>5. Sharing of Information</h2>
             <p>We only share information where necessary to run our website and business:</p>
             <ul>
-              <li><strong>Our branch teams</strong> (Coimbatore and Tanjavur) — to respond to your enquiries;</li>
+              <li><strong>Our branch team</strong> ({SITE_CONTENT.locations[0].branchName}) — to respond to your enquiries;</li>
               <li><strong>Service providers</strong> who host our website and database, and who are bound to keep it confidential;</li>
               <li><strong>Google Maps</strong> — our Contact and Home pages embed a Google Map to show our branch locations; this is subject to Google's own privacy policy;</li>
               <li><strong>Google Analytics and Google Ads</strong> — the analytics and advertising tools described in section 4 send visit information to Google, subject to Google's own privacy policy;</li>

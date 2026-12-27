@@ -97,23 +97,13 @@ const Media = () => {
 
     return (
         <div className="media-page">
-            {/* VIDEO HERO SECTION */}
+            {/* HERO SECTION */}
             <section className="media-hero">
                 <div className="video-hero-container">
-                    <video
-                        className="background-video"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        poster="https://images.unsplash.com/photo-1542621334-a254cf47733d?q=80&w=2000"
-                    >
-                        <source src="https://assets.mixkit.co/videos/download/mixkit-carpenter-measuring-a-piece-of-wood-4950.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
+                    <img className="media-hero-image" src="/gallery-hero.jpg" alt="" />
                     <div className="video-overlay"></div>
                     <div className="hero-content">
-                        <span className="hero-subtitle">Woodenhut Creations</span>
+                        <span className="hero-subtitle">{SITE_CONTENT.brand.name} Creations</span>
                         <h1 className="hero-title">Experience <em>The Craftsmanship</em></h1>
                         <p className="hero-des">Explore our world of artisanal furniture making through our curated photography and cinematic films.</p>
                     </div>

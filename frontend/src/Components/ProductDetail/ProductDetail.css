@@ -30,7 +30,7 @@
     align-items: center !important;
     justify-content: center !important;
     overflow: hidden;
-    border: 1px solid rgba(44, 26, 14, 0.05);
+    border: 1px solid rgba(var(--brown-deep-rgb), 0.05);
     cursor: crosshair;
     position: relative;
 }
@@ -59,7 +59,7 @@
     position: absolute;
     width: 100px;
     height: 100px;
-    background: rgba(196, 149, 58, 0.15);
+    background: rgba(var(--gold-rgb), 0.15);
     border: 1px solid var(--gold);
     transform: translate(-50%, -50%);
     pointer-events: none;
@@ -76,7 +76,7 @@
 .thumb-wrap {
     width: 90px;
     height: 90px;
-    border: 1px solid rgba(44, 26, 14, 0.1);
+    border: 1px solid rgba(var(--brown-deep-rgb), 0.1);
     cursor: pointer;
     padding: 4px;
     transition: border-color 0.3s;
@@ -107,14 +107,14 @@
     height: 500px;
     background-color: var(--white);
     background-repeat: no-repeat;
-    border: 1px solid rgba(44, 26, 14, 0.1);
+    border: 1px solid rgba(var(--brown-deep-rgb), 0.1);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
     z-index: 50;
     pointer-events: none;
 }
 
 .detail-title {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 42px;
     font-weight: 500;
     color: var(--brown-deep);
@@ -170,7 +170,7 @@
 }
 
 .specs-table tr {
-    border-bottom: 1px solid rgba(44, 26, 14, 0.06);
+    border-bottom: 1px solid rgba(var(--brown-deep-rgb), 0.06);
 }
 
 .specs-table td {
@@ -268,7 +268,7 @@
 /* RELATED PRODUCTS */
 .related-section {
     padding-top: 60px;
-    border-top: 1px solid rgba(44, 26, 14, 0.08);
+    border-top: 1px solid rgba(var(--brown-deep-rgb), 0.08);
 }
 
 .related-title {
@@ -320,7 +320,7 @@
     position: absolute;
     top: 16px;
     left: 16px;
-    background: rgba(44, 26, 14, 0.85);
+    background: rgba(var(--brown-deep-rgb), 0.85);
     color: var(--gold-light);
     padding: 5px 12px;
     font-size: 10px;
@@ -350,7 +350,7 @@
 }
 
 .related-name {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-display);
     font-size: 21px;
     font-weight: 400;
     color: var(--brown-deep);
@@ -371,7 +371,7 @@
     flex-direction: column;
     gap: 10px;
     padding-top: 18px;
-    border-top: 1px solid rgba(196, 149, 58, 0.12);
+    border-top: 1px solid rgba(var(--gold-rgb), 0.12);
 }
 
 .related-btn {
@@ -380,7 +380,7 @@
     justify-content: center !important;
     gap: 10px !important;
     text-decoration: none !important;
-    font-family: "Jost", sans-serif !important;
+    font-family: var(--font-body) !important;
     font-size: 10px !important;
     font-weight: 500 !important;
     letter-spacing: 0.14em !important;
@@ -434,7 +434,7 @@
 }
 
 .product-reviews-list .section-header h3 {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 28px;
     color: var(--brown-deep);
     margin: 0;
@@ -467,7 +467,7 @@
 
 .review-item:hover {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    border-color: rgba(196, 149, 58, 0.2);
+    border-color: rgba(var(--gold-rgb), 0.2);
 }
 
 .review-item .review-meta {
@@ -508,12 +508,12 @@
 .review-form-wrap {
     width: 100%;
     padding: 80px 60px;
-    background: #fcf9f4;
+    background: rgb(var(--cream-white-rgb));
     border-radius: 2px;
 }
 
 .reviews-list h2.customer-reviews-title {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 30px;
     margin-bottom: 50px;
     color: var(--brown-deep);
@@ -525,7 +525,7 @@
     color: var(--gold);
     font-size: 20px;
     margin-left: 10px;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-display);
     font-style: italic;
 }
 
@@ -570,12 +570,12 @@
 /* REVIEW FORM */
 .review-form-wrap {
     padding: 50px;
-    background: #fcf9f4;
+    background: rgb(var(--cream-white-rgb));
     border-radius: 4px;
 }
 
 .review-form-wrap h3 {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 26px;
     margin-bottom: 15px;
 }
@@ -635,7 +635,7 @@
 .review-form .ant-input:focus,
 .review-form .ant-input-affix-wrapper-focused {
     border-color: var(--gold) !important;
-    box-shadow: 0 0 0 2px rgba(196, 149, 58, 0.1) !important;
+    box-shadow: 0 0 0 2px rgba(var(--gold-rgb), 0.1) !important;
 }
 
 .review-form .form-row {
@@ -690,7 +690,7 @@
 .submit-review-btn:hover {
     background: var(--gold) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 10px 20px rgba(196, 149, 58, 0.2) !important;
+    box-shadow: 0 10px 20px rgba(var(--gold-rgb), 0.2) !important;
 }
 
 @media (max-width: 968px) {
@@ -886,11 +886,11 @@
     gap: 20px;
     padding: 40px 20px;
     text-align: center;
-    background: #fbf8f3;
+    background: rgb(var(--cream-white-rgb));
     border-radius: 4px;
     max-width: 600px;
     margin: 80px auto;
-    border: 1px solid rgba(44, 26, 14, 0.05);
+    border: 1px solid rgba(var(--brown-deep-rgb), 0.05);
 }
 
 .detail-error-container .error-icon {
@@ -899,7 +899,7 @@
 }
 
 .detail-error-container h3 {
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
     font-size: 18px;
     color: var(--brown-deep);
     font-weight: 500;
@@ -925,7 +925,7 @@
 .detail-error-container .retry-btn:hover {
     background: var(--gold);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(196, 149, 58, 0.15);
+    box-shadow: 0 4px 12px rgba(var(--gold-rgb), 0.15);
 }
 
 .detail-error-container .back-home-btn {

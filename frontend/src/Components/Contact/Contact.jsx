@@ -13,7 +13,9 @@ const contactSchema = yup.object().shape({
         .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits")
         .required("Phone number is required"),
     email: yup.string().email("Invalid email address").required("Email is required"),
-    subject: yup.string().required("Subject is required"),
+    // The form has no subject input, so requiring one silently blocked
+    // every submission. The backend field is optional.
+    subject: yup.string(),
     branch: yup.string().required("Please select a branch"),
     message: yup.string().min(10, "Message should be at least 10 characters")
 });
@@ -33,6 +35,9 @@ const Contact = () => {
             phone: '',
             email: '',
             subject: '',
+            // Each storefront has one branch, so enquiries are tagged with it
+            // automatically instead of asking the customer.
+            branch: SITE_CONTENT.locations[0].name,
             message: ''
         }
     });
@@ -69,19 +74,31 @@ const Contact = () => {
     // 3D printer, a wall clock, and blank stationery — completely unrelated
     // to wood or furniture. Don't reuse an Unsplash URL here without
     // downloading and looking at it first.
-    const showroomGallery = [
-        "https://images.unsplash.com/photo-1613906800797-d5d4fb2f7bbb?w=800&q=80", // wooden furniture lounge interior
-        "https://images.unsplash.com/photo-1740759546813-6b58d44f5dce?w=800&q=80", // dining table set at a furniture showroom
-        "https://images.unsplash.com/photo-1587006158786-7b79525a2147?w=800&q=80", // furniture store interior, wooden chairs
-        "https://images.unsplash.com/photo-1732801134112-23827e7cbd0d?w=800&q=80"  // wooden chairs wall display
-    ];
-
-    const factoryGallery = [
-        "https://images.unsplash.com/photo-1779031242515-205111711b23?w=800&q=80", // carpenter planing a wood plank
-        "https://images.unsplash.com/photo-1749572855201-feb5cf658479?w=800&q=80", // sawmill cutting a log
-        "https://images.unsplash.com/photo-1667689815944-9f72c0f59e74?w=800&q=80", // stacked rough-cut timber
-        "https://images.unsplash.com/photo-1783779858962-5ec92319583c?w=800&q=80"  // worker in a lumber storage yard
-    ];
+    // Keyed by branch: each storefront shows only its own branch's gallery.
+    const galleries = {
+        Tanjavur: {
+            title: <>Ottangadu — <em>Retail Showroom</em></>,
+            alt: "Showroom",
+            images: [
+                "https://images.unsplash.com/photo-1613906800797-d5d4fb2f7bbb?w=800&q=80", // wooden furniture lounge interior
+                "https://images.unsplash.com/photo-1740759546813-6b58d44f5dce?w=800&q=80", // dining table set at a furniture showroom
+                "https://images.unsplash.com/photo-1587006158786-7b79525a2147?w=800&q=80", // furniture store interior, wooden chairs
+                "https://images.unsplash.com/photo-1732801134112-23827e7cbd0d?w=800&q=80"  // wooden chairs wall display
+            ]
+        },
+        Coimbatore: {
+            title: <>Chettipalayam — <em>Factory</em></>,
+            alt: "Factory",
+            images: [
+                "https://images.unsplash.com/photo-1779031242515-205111711b23?w=800&q=80", // carpenter planing a wood plank
+                "https://images.unsplash.com/photo-1749572855201-feb5cf658479?w=800&q=80", // sawmill cutting a log
+                "https://images.unsplash.com/photo-1667689815944-9f72c0f59e74?w=800&q=80", // stacked rough-cut timber
+                "https://images.unsplash.com/photo-1783779858962-5ec92319583c?w=800&q=80"  // worker in a lumber storage yard
+            ]
+        }
+    };
+    const location = SITE_CONTENT.locations[0];
+    const gallery = galleries[location.name];
 
     return (
         <div className="contact-page">
@@ -91,7 +108,7 @@ const Contact = () => {
                 <div className="hero-content">
                     <span className="hero-label">We'd Love to Hear From You</span>
                     <h1 className="hero-title">Contact <em>{SITE_CONTENT.brand.name}</em></h1>
-                    <p className="hero-des">Experience the beauty of handcrafted wooden furniture. Visit our showrooms in {SITE_CONTENT.locations[0].name} and {SITE_CONTENT.locations[1].name} or send us a message.</p>
+                    <p className="hero-des">Experience the beauty of handcrafted wooden furniture. Visit our showroom in {location.name} or send us a message.</p>
                 </div>
             </header>
 
@@ -101,14 +118,13 @@ const Contact = () => {
                     {/* LEFT SIDE: CONTACT INFO & MAPS */}
                     <div className="contact-info-section">
                         <div className="info-group">
-                            <span className="info-label">Coimbatore</span>
-                            <h3 className="info-value">{SITE_CONTENT.contact.emails[0]}</h3>
-                            <h3 className="info-value">{SITE_CONTENT.contact.phones[0]}</h3>
-                        </div>
-                        <div className="info-group">
-                            <span className="info-label">Thanjavur</span>
-                            <h3 className="info-value">{SITE_CONTENT.contact.emails[1]}</h3>
-                            <h3 className="info-value">{SITE_CONTENT.contact.phones[1]}</h3>
+                            <span className="info-label">{location.name}</span>
+                            {SITE_CONTENT.contact.emails.map((email) => (
+                                <h3 className="info-value" key={email}>{email}</h3>
+                            ))}
+                            {SITE_CONTENT.contact.phones.map((phone) => (
+                                <h3 className="info-value" key={phone}>{phone}</h3>
+                            ))}
                         </div>
 
                         <div className="location-divider"></div>
@@ -180,24 +196,6 @@ const Contact = () => {
                                             )}
                                         />
                                     </Form.Item>
-
-                                    <Form.Item
-                                        label="Nearest Branch *"
-                                        validateStatus={errors.branch ? "error" : ""}
-                                        help={errors.branch?.message}
-                                    >
-                                        <Controller
-                                            name="branch"
-                                            control={control}
-                                            render={({ field }) => (
-                                                <select {...field} className="form-select-custom">
-                                                    <option value="">Select Branch</option>
-                                                    <option value="Coimbatore">Coimbatore</option>
-                                                    <option value="Tanjavur">Tanjavur</option>
-                                                </select>
-                                            )}
-                                        />
-                                    </Form.Item>
                                 </div>
 
                                 <Form.Item
@@ -227,19 +225,10 @@ const Contact = () => {
             {/* GALLERIES SECTION */}
             <section className="contact-galleries">
                 <div className="gallery-block">
-                    <h2 className="gallery-title">Ottangadu — <em>Retail Showroom</em></h2>
+                    <h2 className="gallery-title">{gallery.title}</h2>
                     <div className="photo-row">
-                        {showroomGallery.map((img, i) => (
-                            <div key={i} className="photo-item"><img src={img} alt="Showroom" /></div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="gallery-block">
-                    <h2 className="gallery-title">Chettipalayam — <em>Factory</em></h2>
-                    <div className="photo-row">
-                        {factoryGallery.map((img, i) => (
-                            <div key={i} className="photo-item"><img src={img} alt="Factory" /></div>
+                        {gallery.images.map((img, i) => (
+                            <div key={i} className="photo-item"><img src={img} alt={gallery.alt} /></div>
                         ))}
                     </div>
                 </div>

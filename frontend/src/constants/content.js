@@ -1,16 +1,11 @@
-const WHATSAPP_NUMBER = "919600913011";
+import { CURRENT_SITE } from './sites';
+
+const WHATSAPP_NUMBER = CURRENT_SITE.contact.whatsapp;
 
 export const SITE_CONTENT = {
-    brand: {
-        name: "Wooden Hut",
-        subName: "Timbers & Furnitures",
-        fullName: "Wooden Hut Timbers & Furnitures",
-        tagline: "Where Timber Becomes Legacy",
-        est: "Est. with Pride",
-        experience: "25+ ",
-        projectsLine: "500+ Projects Delivered",
-        promise: "100% Solid Wood Promise"
-    },
+    // Brand, contact and location are per storefront — see ./sites.js.
+    brand: CURRENT_SITE.brand,
+    logo: CURRENT_SITE.logo,
     api: {
         base: window.location.hostname === 'localhost' 
             ? "http://localhost:8000" 
@@ -19,46 +14,10 @@ export const SITE_CONTENT = {
             ? "http://localhost:8000" 
             : "https://api.woodenhut.in"
     },
-    contact: {
-        emails: ["woodenhutfurnitures@gmail.com", "Srisabarisawmill1987@gmail.com"],
-        phones: ["+91 92590 00300", "+91 73053 52192"],
-        whatsapp: WHATSAPP_NUMBER,
-        workingHours: "Mon – Sat: 9:00 AM – 7:00 PM",
-        sunday: "Sunday: By Appointment"
-    },
-    locations: [
-        {
-            id: 'tanjavur',
-            name: "Tanjavur",
-            branchName: "Ottangadu (Tanjavur)",
-            phone: "+91 73053 52192",
-            whatsapp: "7305352192",
-            type: "Retail Showroom",
-            address1: "205/10G,",
-            address2: "Ottangadu Main road Pattukkottai,",
-            cityZip: "Tamil Nadu 614803",
-            mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.078792571251!2d79.24205397509422!3d10.344093389779584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0005f0a5a8abed%3A0xe3f14e213f1a0e76!2sSri%20Sabari%20SawMill%20Timbers%20and%20Furnitures%20(Wholesale%20and%20Retail%20furniture)!5e1!3m2!1sen!2sin!4v1774947135582!5m2!1sen!2sin"
-        },
-        {
-            id: 'coimbatore',
-            name: "Coimbatore",
-            branchName: "Chettipalayam (Coimbatore)",
-            phone: "+91 92590 00300",
-            whatsapp: "919600913011",
-            // This number is wired to the ASKEVA WhatsApp Business webhook,
-            // which captures the customer's real name/phone the moment they
-            // actually send a message — so the site no longer needs to guess
-            // via the "did they come back to the tab" heuristic, which was
-            // creating a blank-name/blank-phone row for every click, sent or
-            // not.
-            whatsappCapturedByWebhook: true,
-            type: "Factory & Retail Showroom",
-            address1: "9W2GM+RRX,",
-            address2: "Chettipalayam,",
-            cityZip: "Tamil Nadu 641201",
-            mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3968.4888247989716!2d77.03176587510232!3d10.927070189231008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8510023eac3a3%3A0x551c834acc9211b9!2sMarutham%20Timbers%20and%20Furnitures%20(wholesale%20and%20retail)!5e1!3m2!1sen!2sin!4v1774947284937!5m2!1sen!2sin"
-        }
-    ],
+    contact: CURRENT_SITE.contact,
+    // One storefront, one branch — kept as a list so pages that render
+    // locations (Home, Contact, legal pages) work unchanged.
+    locations: [CURRENT_SITE.location],
     social: {
         facebook: "#",
         instagram: "#",
@@ -85,7 +44,8 @@ export const MAIN_CATEGORIES = [
     { slug: 'bedroom', label: 'Bedroom' },
     { slug: 'office', label: 'Office' },
     { slug: 'doors-and-windows', label: 'Doors & Windows' },
-    { slug: 'photo-frames', label: 'Photo Frames' }
+    { slug: 'photo-frames', label: 'Photo Frames' },
+    { slug: 'kalyanam-seervarisai', label: 'Kalyanam Seervarisai' }
 ];
 
 export const FURNITURE_MAKING_CONTENT = {

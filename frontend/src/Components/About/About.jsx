@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowDownOutlined } from '@ant-design/icons';
+import { SITE_CONTENT } from '../../constants/content';
 import './About.css';
 
 const About = () => {
@@ -96,9 +97,9 @@ const About = () => {
                     {/* Content */}
                     <div className="tale-content animate-on-scroll fade-in-right">
                         <div className="tale-text">
-                            <p>From a humble 10x10 room to a sprawling manufacturing hub, Marutham Timbers stands as a testament to hard work and uncompromising values. Our expansive showrooms are designed not just to display furniture, but to showcase the infinite possibilities of premium teakwood.</p>
+                            <p>From a humble 10x10 room to a sprawling manufacturing hub, {SITE_CONTENT.brand.name} stands as a testament to hard work and uncompromising values. Our expansive showrooms are designed not just to display furniture, but to showcase the infinite possibilities of premium teakwood.</p>
                             <p>With an eye toward the future, we continue to source our materials sustainably and refine our artistry. We believe that true luxury lies in longevity, creating pieces that will be cherished and passed down rather than replaced.</p>
-                            <p className='last_desc'>Every piece we deliver carries the Marutham promise — absolute durability, masterful craftsmanship, and a breathtaking natural finish that brings the warmth of the forest straight into the heart of your home.</p>
+                            <p className='last_desc'>Every piece we deliver carries the {SITE_CONTENT.brand.name} promise — absolute durability, masterful craftsmanship, and a breathtaking natural finish that brings the warmth of the forest straight into the heart of your home.</p>
                         </div>
                     </div>
                     {/* Image */}

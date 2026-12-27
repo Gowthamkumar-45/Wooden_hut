@@ -1,0 +1,282 @@
+/* Storefront design tokens and shared building blocks (mt- prefix).
+ *
+ * Marutham's whole storefront is built from these. Sri Sabari uses only the
+ * shared header (MHeader), so the defaults below are Sri Sabari's brown and
+ * gold, and the html[data-site="marutham"] block swaps in Marutham's navy and
+ * teak. Every class here uses the mt- prefix, so nothing else on either
+ * storefront is affected even though CRA bundles all CSS together.
+ */
+
+:root {
+  --mt-navy: #5C3A1E;
+  --mt-navy-deep: #2C1A0E;
+  --mt-navy-ink: #1C1008;
+  --mt-teak: #A8792B;
+  --mt-teak-dark: #87601F;
+  --mt-teak-soft: #F3E6CC;
+  --mt-teak-light: #E2B96A;
+  --mt-sage: #6E7B55;
+  --mt-sage-soft: #E9ECDD;
+  --mt-ivory: #F5F0E8;
+  --mt-paper: #EDE5D6;
+  --mt-white: #FFFDF8;
+  --mt-ink: #2C1A0E;
+  --mt-text: #3D2610;
+  --mt-muted: #7A5C42;
+  --mt-line: #E8DECE;
+  --mt-placeholder: #B8A58F;
+
+  /* the same colours as R, G, B for rgba() tints */
+  --mt-navy-rgb: 92, 58, 30;
+  --mt-navy-deep-rgb: 44, 26, 14;
+  --mt-navy-ink-rgb: 28, 16, 8;
+  --mt-teak-rgb: 168, 121, 43;
+  --mt-ivory-rgb: 245, 240, 232;
+  --mt-white-rgb: 255, 253, 248;
+
+  /* each site's own typefaces, from theme.css */
+  --mt-display: var(--font-display);
+  --mt-body: var(--font-body);
+
+  --mt-radius-xl: 28px;
+  --mt-radius-lg: 22px;
+  --mt-radius: 16px;
+  --mt-radius-sm: 10px;
+  --mt-shadow-sm: 0 6px 18px -10px rgba(var(--mt-navy-deep-rgb), 0.25);
+  --mt-shadow: 0 24px 48px -24px rgba(var(--mt-navy-deep-rgb), 0.35);
+  --mt-header-h: 80px;
+}
+
+html[data-site="marutham"] {
+  --mt-navy: #293275;
+  --mt-navy-deep: #161B47;
+  --mt-navy-ink: #0F1336;
+  --mt-teak: #B07A45;
+  --mt-teak-dark: #8E5D2F;
+  --mt-teak-soft: #F4E9DC;
+  --mt-teak-light: #E9C9A2;
+  --mt-sage: #66775A;
+  --mt-sage-soft: #E7ECE0;
+  --mt-ivory: #F7F4EE;
+  --mt-paper: #EFE9DD;
+  --mt-white: #FFFFFF;
+  --mt-ink: #1A1E44;
+  --mt-text: #3D4262;
+  --mt-muted: #6C708A;
+  --mt-line: #E4DED2;
+  --mt-placeholder: #A9ABBC;
+
+  --mt-navy-rgb: 41, 50, 117;
+  --mt-navy-deep-rgb: 22, 27, 71;
+  --mt-navy-ink-rgb: 15, 19, 54;
+  --mt-teak-rgb: 176, 122, 69;
+  --mt-ivory-rgb: 247, 244, 238;
+  --mt-white-rgb: 255, 255, 255;
+}
+
+/* ---------- layout ---------- */
+
+.mt-container {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.mt-section {
+  padding: 104px 0;
+}
+
+.mt-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.mt-section-head p {
+  max-width: 420px;
+  margin: 0;
+}
+
+/* ---------- type ---------- */
+
+.mt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mt-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mt-teak);
+}
+
+.mt-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.mt-h2 {
+  font-family: var(--mt-display);
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--mt-ink);
+  margin: 16px 0 0;
+}
+
+.mt-h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mt-teak);
+}
+
+.mt-lead {
+  font-family: var(--mt-body);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--mt-text);
+}
+
+/* ---------- buttons ---------- */
+
+.mt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: var(--mt-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mt-btn:hover {
+  transform: translateY(-1px);
+}
+
+.mt-btn svg {
+  flex-shrink: 0;
+}
+
+.mt-btn-primary {
+  background: var(--mt-teak);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(var(--mt-teak-rgb), 0.8);
+}
+
+.mt-btn-primary:hover {
+  background: var(--mt-teak-dark);
+  color: #fff;
+}
+
+.mt-btn-navy {
+  background: var(--mt-navy);
+  color: #fff;
+}
+
+.mt-btn-navy:hover {
+  background: var(--mt-navy-deep);
+  color: #fff;
+}
+
+.mt-btn-outline {
+  background: transparent;
+  color: var(--mt-navy);
+  border-color: rgba(var(--mt-navy-rgb), 0.25);
+}
+
+.mt-btn-outline:hover {
+  background: var(--mt-navy);
+  border-color: var(--mt-navy);
+  color: #fff;
+}
+
+.mt-btn-ghost-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.mt-btn-ghost-light:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--mt-navy-deep);
+}
+
+.mt-btn-sm {
+  padding: 11px 20px;
+  font-size: 14px;
+}
+
+.mt-btn-block {
+  width: 100%;
+}
+
+.mt-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mt-body);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--mt-navy);
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(var(--mt-navy-rgb), 0.2);
+  padding-bottom: 4px;
+  transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+}
+
+.mt-link-arrow:hover {
+  color: var(--mt-teak);
+  border-color: var(--mt-teak);
+  gap: 12px;
+}
+
+/* ---------- accessibility ---------- */
+
+.mt-btn:focus-visible,
+.mt-link-arrow:focus-visible,
+[class^="mt-"] a:focus-visible,
+[class^="mt-"] button:focus-visible {
+  outline: 2px solid var(--mt-teak);
+  outline-offset: 3px;
+}
+
+/* ---------- shared floating buttons, re-coloured for Marutham ---------- */
+
+html[data-site="marutham"] .contact-bubble-btn.phone-action {
+  background-color: var(--mt-navy) !important;
+}
+
+body.mt-overlay-open .sticky-contact-wrapper {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mt-container {
+    width: calc(100% - 32px);
+  }
+
+  .mt-section {
+    padding: 72px 0;
+  }
+
+  .mt-section-head {
+    margin-bottom: 32px;
+  }
+}

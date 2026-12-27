@@ -9,13 +9,12 @@ const Footer = () => {
           {/* COLUMN 1: BRAND */}
           <div className="footer-col brand-col">
             <div className="footer-logo">
-              <img src="/Woodenhut_logo.jpeg" alt={SITE_CONTENT.brand.name} className="footer-logo-img" />
+              <img src={SITE_CONTENT.logo.footer} alt={SITE_CONTENT.brand.name} className="footer-logo-img" />
               <div className="footer-logo-text">
                 <span className="brand-name">{SITE_CONTENT.brand.name}</span>
                 <span className="brand-sub">{SITE_CONTENT.brand.subName}</span>
               </div>
             </div>
-            <p className="footer-manufacturer-credit">Manufactured by Sri Sabari Sawmill &amp; Marutham Timbers and Furniture</p>
             <p className="footer-brand-desc">{SITE_CONTENT.brand.tagline}. Handcrafted pieces that tell a story of time and nature.</p>
             <div className="footer-social">
               <a href={SITE_CONTENT.social.whatsapp} target="_blank" rel="noreferrer" className="social-icon-link" aria-label="WhatsApp">
@@ -48,7 +47,8 @@ const Footer = () => {
               <li><a href="/category/dining">Dining Room</a></li>
               <li><a href="/category/bedroom">Bedroom Furniture</a></li>
               <li><a href="/category/office">Office Solutions</a></li>
-              <li><a href="/category/doors">Doors & Windows</a></li>
+              <li><a href="/category/doors-and-windows">Doors & Windows</a></li>
+              <li><a href="/category/kalyanam-seervarisai">Kalyanam Seervarisai</a></li>
             </ul>
           </div>
 
@@ -82,7 +82,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <div className="footer-bottom-left">
-            <span>© {new Date().getFullYear()} Marutham Timbers and Furnitures. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} {SITE_CONTENT.brand.fullName}. All rights reserved.</span>
           </div>
           <div className="footer-bottom-links">
             <a href="/privacy-policy">Privacy Policy</a>

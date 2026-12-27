@@ -1,0 +1,97 @@
+/* Storefront themes.
+ *
+ * Component styles use the named palette (--brown-deep, --gold, --cream, …),
+ * the RGB triplets below (for rgba() tints) and the two font variables. The
+ * defaults here are exactly the original values, so the Sri Sabari
+ * storefront looks as it always has. index.js sets <html data-site="…"> from
+ * constants/sites.js, and the Marutham block swaps in its own palette —
+ * logo navy (#293275) with a warm teak accent on ivory — and its own fonts
+ * (loaded by index.js from the site's fontStylesheet).
+ */
+
+:root {
+  /* Sri Sabari palette (moved here from the old Header.css; several
+     component stylesheets repeat some of these) */
+  --cream: #F5F0E8;
+  --cream-dark: #bc8216;
+  --parchment: #E8DECE;
+  --brown-deep: #2C1A0E;
+  --brown-mid: #5C3A1E;
+  --brown-warm: #8B5E3C;
+  --gold: #C4953A;
+  --gold-light: #E2B96A;
+  --text-body: #3D2610;
+  --text-muted: #7A5C42;
+  --white: #FDFAF5;
+
+  --gold-rgb: 196, 149, 58;
+  --gold-light-rgb: 226, 185, 106;
+  --brown-deep-rgb: 44, 26, 14;
+  --brown-mid-rgb: 92, 58, 30;
+  --brown-soft-rgb: 83, 64, 47;
+  --cream-rgb: 245, 240, 232;
+  --cream-white-rgb: 253, 250, 245;
+  /* near-black overlays on hero photos */
+  --shade-rgb: 17, 10, 6;
+  --shade-warm-rgb: 28, 10, 2;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+html[data-site="marutham"] {
+  --cream: #F7F4EE;
+  --cream-dark: #EEE8DC;
+  --parchment: #E4DCCB;
+  --brown-deep: #161B47;
+  --brown-mid: #293275;
+  --brown-warm: #9C6633;
+  --brown-light: #293275;
+  --gold: #B07A45;
+  --gold-light: #D9B68C;
+  --text-body: #2A2F4F;
+  --text-muted: #61657F;
+  --white: #FFFDF9;
+
+  --gold-rgb: 176, 122, 69;
+  --gold-light-rgb: 217, 182, 140;
+  --brown-deep-rgb: 22, 27, 71;
+  --brown-mid-rgb: 41, 50, 117;
+  --brown-soft-rgb: 74, 79, 112;
+  --cream-rgb: 247, 244, 238;
+  --cream-white-rgb: 255, 253, 249;
+  --shade-rgb: 12, 15, 38;
+  --shade-warm-rgb: 20, 22, 48;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html[data-site="marutham"] body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-body);
+}
+
+/* LegalPage.css declares its palette on .legal-page itself, which would
+   otherwise beat the inherited values above. */
+html[data-site="marutham"] .legal-page {
+  --gold: #B07A45;
+  --gold-light: #D9B68C;
+  --brown-deep: #161B47;
+  --text-muted: #61657F;
+  --cream: #F7F4EE;
+  --white: #FFFDF9;
+}

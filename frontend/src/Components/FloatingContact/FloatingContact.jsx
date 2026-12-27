@@ -1,88 +1,18 @@
-import React, { useState } from 'react';
-import { SITE_CONTENT } from '../../constants/content';
-import { openWhatsAppAndLogOnReturn } from '../../utils/whatsappTracking';
+import React from 'react';
+import { openWhatsApp, callBranch } from '../../utils/contactActions';
 import './FloatingContact.css';
 
 const FloatingContact = () => {
-  const [showBranches, setShowBranches] = useState(false);
-  const [activeAction, setActiveAction] = useState(null); // 'whatsapp' or 'phone'
+  const handleWhatsApp = () => openWhatsApp();
+  const handleCall = () => callBranch();
 
-  const handleActionClick = (e, action) => {
-    e.preventDefault();
-    if (activeAction === action && showBranches) {
-      setShowBranches(false);
-      setActiveAction(null);
-    } else {
-      setActiveAction(action);
-      setShowBranches(true);
-    }
-  };
-
-  const logContact = async (location, action) => {
-    try {
-      await fetch(`${SITE_CONTENT.api.base}/api/whatsapp-contacts/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          product_name: action === 'whatsapp' ? 'WhatsApp Chat' : 'Phone Call',
-          branch: location.name 
-        })
-      });
-    } catch (err) {
-      console.error("Failed to log contact:", err);
-    }
-  };
-
-  const handleBranchSelect = (location) => {
-    if (activeAction === 'whatsapp') {
-      const url = `https://wa.me/${location.whatsapp}`;
-      // Branches wired to the ASKEVA webhook get the real customer name/
-      // phone the moment a message actually arrives — logging here too
-      // would just add a second, blank-data row for the same conversation.
-      if (location.whatsappCapturedByWebhook) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else {
-        // Only log once the customer actually goes through the WhatsApp flow
-        // and comes back — logging on click counted everyone who opened
-        // WhatsApp and changed their mind, not just people who messaged us.
-        openWhatsAppAndLogOnReturn(url, () => {
-          logContact(location, activeAction);
-        });
-      }
-    } else {
-      logContact(location, activeAction);
-      window.location.href = `tel:${location.phone.replace(/\s/g, '')}`;
-    }
-    setShowBranches(false);
-    setActiveAction(null);
-  };
   return (
     <div className="sticky-contact-wrapper">
 
-      {/* BRANCH SELECTION MENU */}
-      {showBranches && (
-        <div className="branch-selector-menu">
-          <p className="menu-title">
-            Which branch would you like to {activeAction === 'whatsapp' ? 'Message' : 'Call'}?
-          </p>
-          <div className="branch-options">
-            {SITE_CONTENT.locations.map(loc => (
-              <button 
-                key={loc.id} 
-                className="branch-opt-btn"
-                onClick={() => handleBranchSelect(loc)}
-              >
-                {loc.name}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* WHATSAPP BUTTON */}
       <button
-        onClick={(e) => handleActionClick(e, 'whatsapp')}
-        className={`contact-bubble-btn whatsapp-action ${activeAction === 'whatsapp' ? 'active' : ''}`}
+        onClick={handleWhatsApp}
+        className="contact-bubble-btn whatsapp-action"
         aria-label="WhatsApp Us"
         style={{ backgroundColor: '#25D366', display: 'flex' }}
       >
@@ -93,8 +23,8 @@ const FloatingContact = () => {
 
       {/* PHONE BUTTON */}
       <button
-        onClick={(e) => handleActionClick(e, 'phone')}
-        className={`contact-bubble-btn phone-action ${activeAction === 'phone' ? 'active' : ''}`}
+        onClick={handleCall}
+        className="contact-bubble-btn phone-action"
         aria-label="Call Us"
         style={{ backgroundColor: '#004b8d', display: 'flex' }}
       >
