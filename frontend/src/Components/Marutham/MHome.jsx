@@ -4,13 +4,14 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import {
-    ArrowRight, ArrowUpRight, Award, TreePine, TreeDeciduous, Ruler, Truck, Factory,
+    ArrowRight, ArrowUpRight, Award, TreePine, Ruler, Truck, Factory,
     Star, MapPin, Clock, Phone, Mail, Navigation, CircleCheck
 } from 'lucide-react';
 import { SITE_CONTENT, MAIN_CATEGORIES } from '../../constants/content';
 import { callBranch, openWhatsApp } from '../../utils/contactActions';
-import { useCategories, useProducts, imageUrl, ROOM_INFO, displayName, shortSubName } from './catalog';
+import { useCategories, useProducts, ROOM_INFO, displayName, shortSubName } from './catalog';
 import WhatsAppIcon from './WhatsAppIcon';
+import CollectionCards from '../CollectionCards/CollectionCards';
 import './marutham.css';
 import './MHome.css';
 
@@ -85,45 +86,6 @@ const enquirySchema = yup.object({
 });
 
 /* ---------------------------------------------------------------- */
-
-const ProductCard = ({ product }) => {
-    const [broken, setBroken] = useState(false);
-    const src = imageUrl(product.main_image);
-    const href = `/product/${product.slug}`;
-
-    return (
-        <article className="mt-product">
-            <Link to={href} className="mt-product-media" tabIndex={-1} aria-hidden="true">
-                {src && !broken ? (
-                    <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} />
-                ) : (
-                    <span className="mt-product-placeholder">
-                        <TreeDeciduous size={34} strokeWidth={1.5} />
-                        <small>Photo coming soon</small>
-                    </span>
-                )}
-                {(product.sub_category_name || product.category_name) && (
-                    <span className="mt-product-chip">{displayName(product.sub_category_name || product.category_name)}</span>
-                )}
-            </Link>
-            <div className="mt-product-body">
-                <h3><Link to={href}>{product.name}</Link></h3>
-                <p>{[product.material, product.color].filter(Boolean).join(' · ') || 'Solid wood'}</p>
-                <div className="mt-product-actions">
-                    <Link to={href} className="mt-product-link">View details <ArrowRight size={15} /></Link>
-                    <button
-                        type="button"
-                        className="mt-product-wa"
-                        aria-label={`Ask about ${product.name} on WhatsApp`}
-                        onClick={() => openWhatsApp(`Hi, I'm interested in "${product.name}". Could you share more details?`, product.name)}
-                    >
-                        <WhatsAppIcon size={18} />
-                    </button>
-                </div>
-            </div>
-        </article>
-    );
-};
 
 const EnquiryForm = () => {
     const [sent, setSent] = useState(null);
@@ -245,7 +207,7 @@ const EnquiryForm = () => {
 
 const MHome = () => {
     const { items: categories } = useCategories();
-    const { items: products } = useProducts();
+    const { items: products, loading: productsLoading } = useProducts();
     const [reviews, setReviews] = useState([]);
 
     useEffect(() => {
@@ -267,11 +229,6 @@ const MHome = () => {
         acc[cat.slug] = cat.subcategories || [];
         return acc;
     }, {}), [categories]);
-
-    const featured = useMemo(() => products
-        .filter((p) => p.in_stock !== false)
-        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-        .slice(0, 8), [products]);
 
     return (
         <main className="mt-home">
@@ -353,23 +310,24 @@ const MHome = () => {
                 </div>
             </section>
 
-            {/* NEW ARRIVALS */}
-            {featured.length > 0 && (
-                <section className="mt-section mt-products">
-                    <div className="mt-container">
-                        <div className="mt-section-head">
-                            <div>
-                                <span className="mt-eyebrow">New arrivals</span>
-                                <h2 className="mt-h2">Fresh from <em>our workshop</em></h2>
-                            </div>
-                            <p className="mt-lead">Like something? Tap the WhatsApp button on any piece to ask about sizes and prices.</p>
+            {/* OUR COLLECTIONS — the same cards as the Sri Sabari home page */}
+            <section className="mt-section mt-collections">
+                <div className="mt-container">
+                    <div className="mt-section-head">
+                        <div>
+                            <span className="mt-eyebrow">What we create</span>
+                            <h2 className="mt-h2">Our <em>collections</em></h2>
                         </div>
-                        <div className="mt-products-grid">
-                            {featured.map((p) => <ProductCard key={p.id} product={p} />)}
-                        </div>
+                        <p className="mt-lead">Tap a collection to see every design in it — each one can be made in the size and polish you need.</p>
                     </div>
-                </section>
-            )}
+                    <CollectionCards
+                        categories={categories}
+                        products={products}
+                        loading={productsLoading}
+                        formatName={displayName}
+                    />
+                </div>
+            </section>
 
             {/* WHY MARUTHAM */}
             <section className="mt-section mt-why">

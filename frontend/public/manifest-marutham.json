@@ -1,0 +1,15 @@
+{
+  "short_name": "Marutham",
+  "name": "Marutham Timbers & Furnitures",
+  "icons": [
+    {
+      "src": "marutham_logo.jpg",
+      "sizes": "500x500",
+      "type": "image/jpeg"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#293275",
+  "background_color": "#F7F4EE"
+}

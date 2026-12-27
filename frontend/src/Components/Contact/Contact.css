@@ -64,6 +64,7 @@
 .hero-title em {
     font-family: var(--font-display);
     font-style: italic;
+    font-weight: 700;
     color: var(--gold);
 }
 
@@ -107,6 +108,49 @@
     font-size: 25px;
     font-weight: 400;
     margin-bottom: 8px;
+}
+
+/* "Get a free quote" scrolls here; stop below the fixed header */
+#get-in-touch {
+    scroll-margin-top: calc(var(--mt-header-h, 80px) + 24px);
+}
+
+/* Instagram / Facebook links under the phone and email */
+.contact-social {
+    margin-top: -24px;
+}
+
+.contact-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1.5px solid rgba(var(--gold-rgb), 0.45);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--brown-deep);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-social-link:hover {
+    background: var(--brown-deep);
+    border-color: var(--brown-deep);
+    color: var(--white);
+}
+
+@media (max-width: 768px) {
+    .contact-social-links {
+        justify-content: center;
+    }
 }
 
 .location-divider {
@@ -179,7 +223,7 @@
 }
 
 .main-contact-form .ant-form-item-label label {
-    font-size: 11px !important;
+    font-size: 13px !important;
     text-transform: uppercase !important;
     font-weight: 600 !important;
     color: var(--brown-deep) !important;
@@ -406,5 +450,12 @@
 
     .location-addr {
         text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-page .hero-label {
+        margin-bottom: 10px;
+        letter-spacing: 3px;
     }
 }

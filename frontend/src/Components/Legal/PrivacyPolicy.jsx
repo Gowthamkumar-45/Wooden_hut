@@ -1,6 +1,23 @@
 import React, { useEffect } from 'react';
 import { SITE_CONTENT } from '../../constants/content';
+import { CURRENT_SITE } from '../../constants/sites';
 import './LegalPage.css';
+
+const branch = SITE_CONTENT.locations[0];
+
+// Branches whose WhatsApp Business number is connected to our customer
+// records through ASKEVA (see whatsappCapturedByWebhook in sites.js and
+// WhatsAppWebhookView in the backend). For those, every message and call to
+// the number is saved with the sender's WhatsApp name and phone number, so
+// the policy has to say so. Today that's Marutham's Coimbatore number.
+const WA_CAPTURED = !!branch.whatsappCapturedByWebhook;
+
+// "919600913011" -> "+91 96009 13011"
+const prettyWhatsApp = (n = '') =>
+  n.length === 12 && n.startsWith('91') ? `+91 ${n.slice(2, 7)} ${n.slice(7)}` : `+${n}`;
+
+// Bump the date whenever a storefront's own wording changes.
+const LAST_UPDATED = WA_CAPTURED ? 'December 28, 2026' : 'December 25, 2026';
 
 const SECTIONS = [
   { id: 'info-we-collect', title: 'Information We Collect' },
@@ -24,7 +41,7 @@ const PrivacyPolicy = () => {
       <section className="legal-hero">
         <span className="legal-eyebrow">Legal</span>
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Last updated: December 25, 2026</p>
+        <p className="legal-updated">Last updated: {LAST_UPDATED}</p>
       </section>
 
       <div className="legal-body">
@@ -50,9 +67,20 @@ const PrivacyPolicy = () => {
             <p>We only collect information that you choose to share with us, or that helps us understand how visitors use our website:</p>
             <h3>Information you provide</h3>
             <ul>
-              <li><strong>Enquiry forms:</strong> name, phone number, email address, the branch you're closest to, and the message you send us.</li>
+              {CURRENT_SITE.id === 'marutham' ? (
+                <li><strong>Enquiry form:</strong> name, phone number, email address (optional), what you're looking for, and the message you send us.</li>
+              ) : (
+                <li><strong>Enquiry forms:</strong> name, phone number, email address, the branch you're closest to, and the message you send us.</li>
+              )}
               <li><strong>Product reviews:</strong> name, email address, phone number, and the review or rating you submit for a product. Reviews are checked by our team before they appear publicly.</li>
-              <li><strong>WhatsApp / phone contact:</strong> when you use a "Contact Us" or "Message Us" button, we note which product you were interested in and which branch you chose to reach, so our team can follow up. We do not see or store the content of the conversation itself — that happens inside WhatsApp, governed by WhatsApp's own privacy policy.</li>
+              {WA_CAPTURED ? (
+                <>
+                  <li><strong>WhatsApp messages and calls:</strong> our WhatsApp Business number ({prettyWhatsApp(branch.whatsapp)}) is connected to our customer records. When you message or call us on WhatsApp, we automatically save your WhatsApp profile name, your phone number, the date and time, and the text of your message — or, for a call, a note that you called. Photos, voice notes and other attachments are noted by type only (for example "image message"); we do not keep the file itself. Our team uses this to reply to you and follow up on your requirement.</li>
+                  <li><strong>"Call" button:</strong> when you tap "Call" on our website, we only note that a call was started — not your name or number — so we can count enquiries.</li>
+                </>
+              ) : (
+                <li><strong>WhatsApp / phone contact:</strong> when you use a "Contact Us" or "Message Us" button, we note which product you were interested in and which branch you chose to reach, so our team can follow up. We do not see or store the content of the conversation itself — that happens inside WhatsApp, governed by WhatsApp's own privacy policy.</li>
+              )}
             </ul>
             <h3>Information collected automatically</h3>
             <ul>
@@ -77,6 +105,23 @@ const PrivacyPolicy = () => {
 
           <section id="whatsapp" className="legal-section">
             <h2>3. WhatsApp & Phone Communication</h2>
+            {WA_CAPTURED ? (
+              <>
+                <p>
+                  Our website is a catalogue and enquiry platform — we do not process payments or take
+                  orders directly through it. When you click "Contact Us" or "Message Us," we open a
+                  WhatsApp chat with our {branch.branchName} team, with a pre-filled message.
+                </p>
+                <p>
+                  Our WhatsApp Business number runs on Meta's WhatsApp Business Platform through
+                  ASKEVA, our WhatsApp Business service provider. Messages and calls you send to that
+                  number pass through WhatsApp (Meta) and ASKEVA, and the details listed in section 1 are
+                  saved in our customer records so our team can respond. WhatsApp's own handling of your
+                  messages is governed by WhatsApp's privacy policy. Ordinary phone calls to{' '}
+                  {branch.phone} are not recorded by our website.
+                </p>
+              </>
+            ) : (
             <p>
               Our website is a catalogue and enquiry platform — we do not process payments or take
               orders directly through it. When you click "Contact Us" or "Message Us," we open a
@@ -85,6 +130,7 @@ const PrivacyPolicy = () => {
               team over WhatsApp or phone, subject to WhatsApp's/your telecom provider's own privacy
               practices, not ours.
             </p>
+            )}
           </section>
 
           <section id="cookies" className="legal-section">
@@ -112,6 +158,9 @@ const PrivacyPolicy = () => {
             <ul>
               <li><strong>Our branch team</strong> ({SITE_CONTENT.locations[0].branchName}) — to respond to your enquiries;</li>
               <li><strong>Service providers</strong> who host our website and database, and who are bound to keep it confidential;</li>
+              {WA_CAPTURED && (
+                <li><strong>ASKEVA and WhatsApp (Meta)</strong> — to carry WhatsApp messages and calls between you and our team, as described in section 3; subject to their own privacy policies;</li>
+              )}
               <li><strong>Google Maps</strong> — our Contact and Home pages embed a Google Map to show our branch locations; this is subject to Google's own privacy policy;</li>
               <li><strong>Google Analytics and Google Ads</strong> — the analytics and advertising tools described in section 4 send visit information to Google, subject to Google's own privacy policy;</li>
               <li>Where required by law, court order, or to protect our legal rights.</li>

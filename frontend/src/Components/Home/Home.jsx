@@ -5,6 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Form, Input, Select, Button, message as antMessage } from 'antd';
 import { SITE_CONTENT } from '../../constants/content';
+import CollectionCards from '../CollectionCards/CollectionCards';
 import './Home.css';
 
 // ✅ Yup Schema for Home Enquiry Form
@@ -82,45 +83,6 @@ const Home = () => {
         fetchProducts();
     }, []);
 
-    // The homepage used to list every single product — with the catalog
-    // growing that became a wall of near-duplicate cards. Instead, show one
-    // card per sub-category (or per category, for the ones with none),
-    // each represented by one of its products, linking through to the full
-    // listing for that category/sub-category.
-    const collectionCards = React.useMemo(() => {
-        const cards = [];
-        categories.forEach((cat) => {
-            if (cat.subcategories && cat.subcategories.length > 0) {
-                cat.subcategories.forEach((sub) => {
-                    const rep = products.find(
-                        (p) => p.sub_category_name === sub.name && p.category_name === cat.name
-                    );
-                    if (!rep) return; // skip empty sub-categories — nothing to show yet
-                    cards.push({
-                        key: `sub-${sub.id}`,
-                        slug: sub.slug,
-                        name: sub.name,
-                        parentName: cat.name,
-                        image: rep.main_image,
-                        description: rep.description,
-                    });
-                });
-            } else {
-                const rep = products.find((p) => p.category_name === cat.name);
-                if (!rep) return; // skip empty categories — nothing to show yet
-                cards.push({
-                    key: `cat-${cat.id}`,
-                    slug: cat.slug,
-                    name: cat.name,
-                    parentName: null,
-                    image: rep.main_image,
-                    description: rep.description,
-                });
-            }
-        });
-        return cards;
-    }, [categories, products]);
-
     const {
         handleSubmit,
         control,
@@ -160,14 +122,6 @@ const Home = () => {
         }
     };
 
-    const getImageUrl = (path) => {
-        if (!path) return 'https://via.placeholder.com/600x400?text=No+Image';
-        if (path.startsWith('http')) return path;
-        const base = SITE_CONTENT.api.base.endsWith('/') ? SITE_CONTENT.api.base.slice(0, -1) : SITE_CONTENT.api.base;
-        const imgPath = path.startsWith('/') ? path : `/${path}`;
-        return `${base}${imgPath}`;
-    };
-
     return (
         <div className="home-container">
             {/* HERO SECTION */}
@@ -193,7 +147,7 @@ const Home = () => {
                     <div className="hero-stats">
                         <div><div className="stat-num">{SITE_CONTENT.brand.experience}</div><div className="stat-label">Years of Excellence</div></div>
                         <div><div className="stat-num">{SITE_CONTENT.brand.projectsLine.split(' ')[0]}</div><div className="stat-label">Projects Delivered</div></div>
-                        <div><div className="stat-num">100%</div><div className="stat-label">{SITE_CONTENT.brand.promise}</div></div>
+                        <div><div className="stat-num">100%</div><div className="stat-label">{SITE_CONTENT.brand.promise.replace(/^100%\s*/, '')}</div></div>
                     </div>
                 </div>
 
@@ -264,74 +218,38 @@ const Home = () => {
                         <h2 className="section-title">Our <em>Collections</em></h2>
                     </div>
                 </div>
-                <div className="services-grid-wrapper">
-                    {loading ? (
-                        <div className="loading-state">Loading our collections...</div>
-                    ) : (
-                        <div className="services-grid-scroll">
-                            <div className="services-grid products-scrollable">
-                                {collectionCards.map((card, index) => (
-                                    <div
-                                        key={card.key}
-                                        className="service-card product-item fade-up"
-                                        onClick={() => navigate(`/category/${card.slug}`)}
-                                    >
-                                        <img
-                                            src={getImageUrl(card.image)}
-                                            alt={card.name}
-                                            onError={(e) => {
-                                                if (e.target.src !== 'https://via.placeholder.com/600x400?text=Masterpiece') {
-                                                    e.target.src = 'https://via.placeholder.com/600x400?text=Masterpiece';
-                                                }
-                                            }}
-                                        />
-                                        <div className="service-card-overlay"></div>
-                                        <div className="service-card-body">
-                                            <div className="service-num">{(index + 1).toString().padStart(2, '0')}</div>
-                                            <div className="service-line"></div>
-                                            <div className="service-name">{card.name}</div>
-                                            <div className="service-desc">{card.parentName ? `${card.parentName} · ${card.description}` : card.description}</div>
-                                            <div className="service-action">
-                                                <button className="view-details-btn">View Collection →</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
+                <CollectionCards categories={categories} products={products} loading={loading} />
             </section>
 
             {/* GALLERY STRIP */}
             <section className="gallery-section" style={{ background: "var(--cream)" }}>
                 <h1 className="gallery-section-title">Our <em>Gallery</em></h1>
                 <div className="gallery-strip">
-                    <div className="gallery-pane" onClick={() => navigate('/category/timber-supply')}>
+                    <div className="gallery-pane" role="link" tabIndex={0} onClick={() => navigate('/media')} onKeyDown={(e) => { if (e.key === 'Enter') navigate('/media'); }}>
                         <img src="https://images.unsplash.com/photo-1783779858962-5ec92319583c?w=500&q=80&fit=crop" alt="Teak Timber" />
                         <div className="gallery-g-overlay"></div>
                         <div className="gallery-pane-tag">Wood</div>
                         <div className="gallery-pane-label">Teak Timber</div>
                     </div>
-                    <div className="gallery-pane" onClick={() => navigate('/category/custom-furniture')}>
+                    <div className="gallery-pane" role="link" tabIndex={0} onClick={() => navigate('/furniture-making')} onKeyDown={(e) => { if (e.key === 'Enter') navigate('/furniture-making'); }}>
                         <img src="https://images.unsplash.com/photo-1679797850019-3d0d8659a695?w=500&q=80&fit=crop" alt="Craftsman" />
                         <div className="gallery-g-overlay"></div>
                         <div className="gallery-pane-tag">Craft</div>
                         <div className="gallery-pane-label">Master Craftsmen</div>
                     </div>
-                    <div className="gallery-pane" onClick={() => navigate('/category/sofa-sets')}>
+                    <div className="gallery-pane" role="link" tabIndex={0} onClick={() => navigate('/category/sofa')} onKeyDown={(e) => { if (e.key === 'Enter') navigate('/category/sofa'); }}>
                         <img src="https://images.unsplash.com/photo-1759722668253-1767030ad9b2?w=500&q=80&fit=crop" alt="Sofa" />
                         <div className="gallery-g-overlay"></div>
                         <div className="gallery-pane-tag">Living</div>
                         <div className="gallery-pane-label">Sofa Collection</div>
                     </div>
-                    <div className="gallery-pane" onClick={() => navigate('/category/dining-tables')}>
+                    <div className="gallery-pane" role="link" tabIndex={0} onClick={() => navigate('/category/dining')} onKeyDown={(e) => { if (e.key === 'Enter') navigate('/category/dining'); }}>
                         <img src="https://images.unsplash.com/photo-1764076327046-fe35f955cba1?w=500&q=80&fit=crop" alt="Dining" />
                         <div className="gallery-g-overlay"></div>
                         <div className="gallery-pane-tag">Dining</div>
                         <div className="gallery-pane-label">Dining Sets</div>
                     </div>
-                    <div className="gallery-pane" onClick={() => navigate('/category/bedroom')}>
+                    <div className="gallery-pane" role="link" tabIndex={0} onClick={() => navigate('/category/bedroom')} onKeyDown={(e) => { if (e.key === 'Enter') navigate('/category/bedroom'); }}>
                         <img src="https://images.unsplash.com/photo-1758072328635-586f3c121af2?w=500&q=80&fit=crop" alt="Bedroom" />
                         <div className="gallery-g-overlay"></div>
                         <div className="gallery-pane-tag">Bedroom</div>
@@ -441,7 +359,7 @@ const Home = () => {
                                 name="service"
                                 control={control}
                                 render={({ field }) => (
-                                    <Select {...field} placeholder="Select a service" size="large">
+                                    <Select {...field} value={field.value || undefined} placeholder="Select a service" size="large">
                                         <Option value="Timber Supply">Timber Supply</Option>
                                         <Option value="Custom Furniture">Custom Furniture</Option>
                                         <Option value="Sofa Set">Sofa Set</Option>

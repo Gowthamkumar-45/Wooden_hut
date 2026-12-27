@@ -4,6 +4,7 @@ import { ArrowRight, Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { SITE_CONTENT, MAIN_CATEGORIES } from '../../constants/content';
 import { callBranch, openWhatsApp } from '../../utils/contactActions';
 import WhatsAppIcon from './WhatsAppIcon';
+import { InstagramIcon, FacebookIcon } from '../SocialIcons/SocialIcons';
 import './marutham.css';
 import './MFooter.css';
 
@@ -24,7 +25,7 @@ const MFooter = () => (
             <div className="mt-footer-cta">
                 <h2>Have a design in mind? <em>Let’s build it.</em></h2>
                 <div className="mt-footer-cta-actions">
-                    <Link to="/contact" className="mt-btn mt-btn-primary">Get a free quote <ArrowRight size={18} /></Link>
+                    <Link to="/contact#get-in-touch" className="mt-btn mt-btn-primary">Get a free quote <ArrowRight size={18} /></Link>
                     <button type="button" className="mt-btn mt-btn-ghost-light" onClick={() => openWhatsApp()}>
                         <WhatsAppIcon size={18} /> WhatsApp us
                     </button>
@@ -44,6 +45,17 @@ const MFooter = () => (
                         Solid teak furniture made in our own {branch.name} workshop — built to your size and
                         delivered across Tamil Nadu.
                     </p>
+                    <div className="mt-footer-social">
+                        <a href={SITE_CONTENT.social.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`Chat with ${brand.name} on WhatsApp`} title="WhatsApp">
+                            <Phone size={19} />
+                        </a>
+                        <a href={SITE_CONTENT.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${brand.name} on Instagram`} title="Instagram">
+                            <InstagramIcon size={19} />
+                        </a>
+                        <a href={SITE_CONTENT.social.facebook} target="_blank" rel="noopener noreferrer" aria-label={`${brand.name} on Facebook`} title="Facebook">
+                            <FacebookIcon size={19} />
+                        </a>
+                    </div>
                 </div>
 
                 <nav className="mt-footer-col" aria-label="Collections">
@@ -69,7 +81,7 @@ const MFooter = () => (
                     <ul>
                         <li>
                             <MapPin size={17} />
-                            <span>{branch.branchName}<br />{branch.address1} {branch.address2} {branch.cityZip}</span>
+                            <span>{branch.branchName}<br />{branch.address1} {branch.address2}<br />{branch.cityZip}</span>
                         </li>
                         <li>
                             <Phone size={17} />

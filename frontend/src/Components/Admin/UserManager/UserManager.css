@@ -1,6 +1,6 @@
 .user-manager-container {
     padding: 24px;
-    max-width: 1000px;
+    max-width: none;
     display: flex;
     flex-direction: column;
     gap: 24px;

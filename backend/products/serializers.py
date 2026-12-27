@@ -24,11 +24,37 @@ class CategorySerializer(serializers.ModelSerializer):
         fields = ['id', 'name', 'slug', 'subcategories']
         read_only_fields = ['slug']
 
+def is_admin_request(context):
+    """True when the request comes from someone logged in to the admin panel.
+
+    Every login on this site is an admin-panel account (there is no public
+    sign-up), so "logged in" means staff.
+    """
+    request = (context or {}).get('request')
+    user = getattr(request, 'user', None)
+    return bool(user and user.is_authenticated)
+
+
 class ReviewSerializer(serializers.ModelSerializer):
+    # A reviewer's email and phone number are for the admin panel only. The
+    # review form still collects them, but they are never sent back to the
+    # public website (the form promises "Your email address will not be
+    # published").
+    PRIVATE_FIELDS = ('email', 'phone_number')
+
     product_name = serializers.ReadOnlyField(source='product.name')
+    # Lets the Reviews page link each review to its product page.
+    product_slug = serializers.ReadOnlyField(source='product.slug')
     class Meta:
         model = Review
-        fields = ['id', 'product', 'product_name', 'name', 'email', 'phone_number', 'subject', 'rating', 'review', 'is_approved', 'created_at']
+        fields = ['id', 'product', 'product_name', 'product_slug', 'name', 'email', 'phone_number', 'subject', 'rating', 'review', 'is_approved', 'created_at']
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if not is_admin_request(self.context):
+            for field in self.PRIVATE_FIELDS:
+                data.pop(field, None)
+        return data
 
 # Lightweight serializer for list views — no nested reviews
 class ProductListSerializer(serializers.ModelSerializer):
@@ -49,11 +75,19 @@ class ProductSerializer(serializers.ModelSerializer):
     category_slug = serializers.ReadOnlyField(source='category.slug')
     sub_category_name = serializers.ReadOnlyField(source='sub_category.name')
     sub_category_slug = serializers.ReadOnlyField(source='sub_category.slug')
-    reviews = ReviewSerializer(many=True, read_only=True)
+    reviews = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
         fields = '__all__'
+
+    def get_reviews(self, obj):
+        # The public only sees approved reviews (same rule as /api/reviews/);
+        # the admin panel sees them all. Uses the prefetched reviews.
+        reviews = obj.reviews.all()
+        if not is_admin_request(self.context):
+            reviews = [r for r in reviews if r.is_approved]
+        return ReviewSerializer(reviews, many=True, context=self.context).data
 
     def validate(self, attrs):
         category = attrs.get('category', getattr(self.instance, 'category', None))

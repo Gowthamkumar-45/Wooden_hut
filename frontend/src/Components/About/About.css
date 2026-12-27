@@ -104,7 +104,7 @@
     z-index: 4;
     text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
     /* Custom fade-up that doesn't break centering */
-    animation: fadeUpCentered 3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation: fadeUpCentered 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     opacity: 0;
 }
 
@@ -133,8 +133,8 @@
 @media screen and (max-width: 768px) {
     .scroll-indicator {
         bottom: 30px;
-        font-size: 9px;
-        letter-spacing: 0.25em;
+        font-size: 11px;
+        letter-spacing: 0.2em;
     }
 }
 
@@ -265,9 +265,9 @@
     }
 
     .about-hero-eyebrow {
-        font-size: 10px;
+        font-size: 12px;
         gap: 10px;
-        letter-spacing: 0.22em;
+        letter-spacing: 0.18em;
     }
 
     .about-hero-title {
@@ -306,12 +306,12 @@
 }
 
 .fade-up {
-    animation: fadeUp 3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     opacity: 0;
 }
 
 .fade-in {
-    animation: fadeIn 2.5s ease-out forwards;
+    animation: fadeIn 1.2s ease-out forwards;
     opacity: 0;
 }
 
@@ -340,7 +340,7 @@
 /* ANIMATIONS */
 .animate-on-scroll {
     opacity: 0;
-    transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Base starting states */
@@ -377,5 +377,16 @@
     .is-visible.fade-in-right {
         opacity: 1;
         transform: translate(0);
+    }
+}
+/* People who turn off animations in their phone/computer settings see
+   everything straight away. */
+@media (prefers-reduced-motion: reduce) {
+    .fade-up,
+    .animate-on-scroll {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 }

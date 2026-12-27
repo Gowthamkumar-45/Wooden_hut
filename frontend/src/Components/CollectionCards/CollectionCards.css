@@ -1,0 +1,219 @@
+/* "Our Collections" cards on both home pages (CollectionCards.jsx).
+   Photo on top with a category chip, name, a short line, then
+   "View collection" and a WhatsApp button. Colours and fonts are the
+   shared --mt-* variables (marutham.css), so each storefront shows its own
+   palette: brown and gold on Sri Sabari, navy and teak on Marutham. */
+
+.collection-cards {
+  --cc-card-bg: var(--mt-ivory);
+}
+
+/* Sri Sabari's section is cream, so the cards are white there */
+.home-container .collection-cards {
+  --cc-card-bg: var(--mt-white);
+}
+
+.collection-cards .cc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.collection-cards .cc-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--mt-line);
+  border-radius: 20px;
+  background: var(--cc-card-bg);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.collection-cards .cc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mt-shadow);
+}
+
+.collection-cards .cc-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  background: var(--mt-paper);
+}
+
+.collection-cards .cc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.collection-cards .cc-card:hover .cc-media img {
+  transform: scale(1.05);
+}
+
+.collection-cards .cc-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--mt-paper);
+  color: var(--mt-placeholder);
+}
+
+.collection-cards .cc-placeholder small {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.collection-cards .cc-chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font-family: var(--mt-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mt-navy);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.collection-cards .cc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+}
+
+.collection-cards .cc-body h3 {
+  margin: 0;
+  font-family: var(--mt-display);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Cormorant (Sri Sabari's display face) runs small and light */
+html[data-site="sri-sabari"] .collection-cards .cc-body h3 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.collection-cards .cc-body h3 a {
+  color: var(--mt-ink);
+  text-decoration: none;
+}
+
+.collection-cards .cc-body h3 a:hover {
+  color: var(--mt-teak);
+}
+
+.collection-cards .cc-body p {
+  margin: 0;
+  font-family: var(--mt-body);
+  font-size: 14px;
+  color: var(--mt-muted);
+}
+
+.collection-cards .cc-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.collection-cards .cc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  font-family: var(--mt-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mt-navy);
+  text-decoration: none;
+}
+
+.collection-cards .cc-link:hover {
+  color: var(--mt-teak);
+}
+
+.collection-cards .cc-wa {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #25D366;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.collection-cards .cc-wa:hover {
+  background: #1DB954;
+  transform: scale(1.06);
+}
+
+.collection-cards.cc-loading {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--mt-muted);
+}
+
+@media (max-width: 1100px) {
+  .collection-cards .cc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .collection-cards .cc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Phones: a swipeable row of cards. */
+@media (max-width: 640px) {
+  .collection-cards .cc-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 2px 14px;
+    scrollbar-width: none;
+  }
+
+  .collection-cards .cc-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .collection-cards .cc-card {
+    scroll-snap-align: start;
+  }
+
+  .collection-cards .cc-card:hover {
+    transform: none;
+  }
+}

@@ -18,17 +18,17 @@ export const SITE_CONTENT = {
     // One storefront, one branch — kept as a list so pages that render
     // locations (Home, Contact, legal pages) work unchanged.
     locations: [CURRENT_SITE.location],
+    // Each storefront's own Instagram and Facebook pages (./sites.js).
     social: {
-        facebook: "#",
-        instagram: "#",
+        ...CURRENT_SITE.social,
         whatsapp: `https://wa.me/${WHATSAPP_NUMBER}`
     }
 };
 
 export const NAV_LINKS = [
     { name: "Home", path: "/" },
-    { name: "Furniture Making", path: "/furniture-making" },
-    { name: "Media", path: "/media" },
+    { name: "Our Craft", path: "/furniture-making" },
+    { name: "Gallery", path: "/media" },
     { name: "Reviews", path: "/reviews" },
     { name: "About Us", path: "/about" },
     { name: "Contact Us", path: "/contact" }
@@ -51,60 +51,96 @@ export const MAIN_CATEGORIES = [
 export const FURNITURE_MAKING_CONTENT = {
     heroSlides: [
         {
-            image: "https://images.unsplash.com/photo-1503602642458-232111445657?w=1600&q=80&fit=crop",
+            image: "https://images.unsplash.com/photo-1749572855201-feb5cf658479?w=1600&q=80&fit=crop",
             label: "Planning & Design",
             title: "Where Every Creation Begins",
             badge: "Phase 01"
         },
         {
-            image: "https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=1600&q=80&fit=crop",
+            image: "https://images.unsplash.com/photo-1679797850019-3d0d8659a695?w=1600&q=80&fit=crop",
             label: "Crafting in Progress",
             title: "Traditional Hand-Carved Joinery",
             badge: "Phase 02"
         },
         {
-            image: "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1600&q=80&fit=crop",
+            image: "https://images.unsplash.com/photo-1634253539560-692feb6aeebb?w=1600&q=80&fit=crop",
             label: "The Masterpiece",
             title: "Final Polished Perfection",
             badge: "Phase 03"
         }
     ],
     makingSteps: [
-        { 
-            id: "01", 
-            title: "Choose the right wood", 
-            desc: "The foundation of every piece. We hand-select only the finest, A-grade teak and timber, ensuring superior grain structure and lasting durability.",
-            img: "https://images.unsplash.com/photo-1603380353725-f8a4d39cc41e?w=800&q=80" 
+        {
+            id: "01",
+            title: "Choosing the right wood",
+            lead: "Every piece of furniture starts with the right wood, so we hand-pick only A-grade teak and quality timber, checking each log for strong, even grain and natural strength that will last for generations.",
+            points: [
+                "Hand-picked, A-grade teak and timber",
+                "Checked for strong, even grain",
+                "Chosen to last for generations",
+                "Matched to the design you want"
+            ],
+            img: "https://images.unsplash.com/photo-1783779858962-5ec92319583c?w=800&q=80&fit=crop"
         },
-        { 
-            id: "02", 
-            title: "Chopping the woods", 
-            desc: "Precision in every cut. Our master craftsmen carefully dimension the raw timber to extract the best possible sections for your furniture's framework.",
-            img: "https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=800&q=80" 
+        {
+            id: "02",
+            title: "Cutting the timber",
+            lead: "Once the wood is chosen, our experienced craftsmen carefully cut the raw logs to exact sizes, keeping the strongest and best-looking sections for the main frame of your furniture and wasting as little as possible.",
+            points: [
+                "Raw logs cut to exact sizes",
+                "Done by experienced craftsmen",
+                "Best sections kept for the main frame",
+                "Careful cutting means less waste"
+            ],
+            img: "https://images.unsplash.com/photo-1749572855201-feb5cf658479?w=800&q=80&fit=crop"
         },
-        { 
-            id: "03", 
-            title: "Seasoning the wood", 
-            desc: "A patient process. We slow-season the wood to reach the ideal moisture balance, preventing any future warping, shrinking, or seasonal cracking.",
-            img: "https://images.unsplash.com/photo-1542621334-a254cf47733d?w=800&q=80" 
+        {
+            id: "03",
+            title: "Seasoning the wood",
+            lead: "Before any work begins, the timber is slowly seasoned until it reaches the right moisture level, a patient step that stops your furniture from warping, shrinking or cracking as the weather changes through the year.",
+            points: [
+                "Wood is slow-seasoned before use",
+                "Dried to the right moisture level",
+                "Prevents warping, shrinking and cracks",
+                "Stays stable in every season"
+            ],
+            img: "https://images.unsplash.com/photo-1667689815944-9f72c0f59e74?w=800&q=80&fit=crop"
         },
-        { 
-            id: "04", 
-            title: "Carpentry work", 
-            desc: "The heart of our craft. Traditional interlocking joinery and hand-carving techniques come together to create a structure that's both strong and soulful.",
-            img: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=800&q=80" 
+        {
+            id: "04",
+            title: "Carpentry & carving",
+            lead: "This is the heart of our craft, where skilled carpenters join every part with traditional interlocking joinery and add detailed hand-carving, building strong, beautiful furniture made to the exact size and design you want.",
+            points: [
+                "Traditional interlocking joinery",
+                "Detailed hand-carving",
+                "Strong frames built to last",
+                "Made to your size and design"
+            ],
+            img: "/teakwood_crafting.png"
         },
-        { 
-            id: "05", 
-            title: "polishing the woods", 
-            desc: "Bringing out the inner glow. Multiple layers of hand-rubbed polish protect the surface while celebrating the deep, natural warmth of the teak grain.",
-            img: "https://images.unsplash.com/photo-1595113316349-9fa4eb24f884?w=800&q=80" 
+        {
+            id: "05",
+            title: "Polishing & finishing",
+            lead: "Each piece is sanded smooth and finished with several coats of hand-rubbed polish, which protects the surface from everyday use and brings out the deep, natural warmth and grain of the teak.",
+            points: [
+                "Smooth sanding before polishing",
+                "Several coats of hand-rubbed polish",
+                "Protects the surface from daily use",
+                "Shows off the natural teak grain"
+            ],
+            img: "https://images.unsplash.com/photo-1779031242515-205111711b23?w=800&q=80&fit=crop"
         },
-        { 
-            id: "06", 
-            title: "We depart to make homes beautiful", 
-            desc: "The final journey. Each finished masterpiece is carefully transported with the promise of bringing timeless elegance and warmth to your family home.",
-            img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80" 
+        {
+            id: "06",
+            title: "Delivered to your home",
+            lead: "After a final quality check, your furniture is carefully packed and delivered to your doorstep anywhere in Tamil Nadu, with installation help where needed, so it is ready to enjoy in your home from day one.",
+            points: [
+                "Final quality check before dispatch",
+                "Carefully packed and transported",
+                "Doorstep delivery across Tamil Nadu",
+                "Installation help where needed"
+            ],
+            img: "/teakwood_showroom.png"
         }
     ]
 };

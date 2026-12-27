@@ -122,9 +122,9 @@ const UserManager = () => {
         {
             title: 'Access', dataIndex: 'branch', key: 'branch',
             render: (branch) => branch
-                ? <Tag color="blue">{branch} Branch</Tag>
+                ? <Tag className="adm-tag">{branch} Branch</Tag>
                 : (
-                    <Tag color="purple">
+                    <Tag className="adm-tag adm-tag--primary">
                         <span className="tag-icon-label">
                             <ShieldCheck size={12} />
                             Super Admin
@@ -189,7 +189,7 @@ const UserManager = () => {
                             <input
                                 type="email"
                                 className="modern-input"
-                                placeholder="E.g. branch@woodenhut.in"
+                                placeholder="E.g. staff@gmail.com"
                                 value={form.email}
                                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                             />

@@ -12,7 +12,6 @@ import {
     Image as ImageIcon
 } from 'lucide-react';
 import { SITE_CONTENT } from '../../../constants/content';
-import './AddProduct.css';
 
 const productSchema = yup.object().shape({
     name: yup.string().required("Product name is required"),
@@ -25,6 +24,14 @@ const productSchema = yup.object().shape({
     storage: yup.string().nullable(),
     in_stock: yup.boolean().default(true)
 });
+
+const PHOTO_SLOTS = [
+    { key: 'main', label: 'Main photo' },
+    { key: 'g1', label: 'Extra photo 1' },
+    { key: 'g2', label: 'Extra photo 2' },
+    { key: 'g3', label: 'Extra photo 3' },
+    { key: 'g4', label: 'Extra photo 4' },
+];
 
 const AddProduct = () => {
     const navigate = useNavigate();
@@ -117,121 +124,124 @@ const AddProduct = () => {
         }
     };
 
+    const req = <span className="pf-req" aria-hidden="true">*</span>;
+
     return (
-        <div className="track-orders-container add-product-page">
-            <div className="track-header">
-                <div>
-                    <Link to="/admin/products" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--admin-primary)', textDecoration: 'none', fontSize: '12px', marginBottom: '12px', fontWeight: 800 }}>
-                        <ArrowLeft size={14} /> BACK TO INVENTORY
-                    </Link>
-                </div>
-            </div>
+        <div className="product-form-page add-product-page">
+            <Link to="/admin/products" className="adm-back-link">
+                <ArrowLeft size={16} /> Back to products
+            </Link>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="form-grid-modern">
-                {/* SECTION: BASIC INFO */}
-                <div className="form-section">
-                    <h3><Info size={16} style={{ marginRight: '8px' }} /> Basic Information</h3>
-                </div>
-
-                <div className="input-group full-width">
-                    <label>Product Name <span style={{ color: 'var(--admin-danger)' }}>*</span></label>
-                    <input {...register("name")} className={`modern-input ${errors.name ? 'error' : ''}`} placeholder="E.g. Heritage King Size Bed" />
-                    {errors.name && <span className="error-msg">{errors.name.message}</span>}
-                </div>
-
-                <div className="input-group">
-                    <label>Category <span style={{ color: 'var(--admin-danger)' }}>*</span></label>
-                    <select {...register("category")} className="modern-input">
-                        <option value="">Select Category</option>
-                        {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                    </select>
-                </div>
-
-                <div className="input-group">
-                    <label>Sub-Category <span style={{ color: 'var(--admin-danger)' }}>*</span></label>
-                    <select {...register("subCategory")} className="modern-input" disabled={!selectedCategoryId}>
-                        <option value="">Select Sub-Category</option>
-                        {subCategoriesList.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-                    </select>
-                </div>
-
-                <div className="input-group full-width">
-                    <label>Description <span style={{ color: 'var(--admin-danger)' }}>*</span></label>
-                    <textarea {...register("description")} className="modern-input" rows={5} placeholder="Describe the wood quality, design philosophy, and comfort..."></textarea>
-                    {errors.description && <span className="error-msg">{errors.description.message}</span>}
-                </div>
-
-                {/* SECTION: SPECS */}
-                <div className="form-section">
-                    <h3><Box size={16} style={{ marginRight: '8px' }} /> Specifications</h3>
-                </div>
-
-                <div className="input-group">
-                    <label>Material <span style={{ color: 'var(--admin-danger)' }}>*</span></label>
-                    <input {...register("material")} className="modern-input" placeholder="E.g. A Grade Teakwood" />
-                </div>
-
-                <div className="input-group">
-                    <label>Color/Finish <span style={{ color: 'var(--admin-danger)' }}>*</span></label>
-                    <input {...register("color")} className="modern-input" placeholder="E.g. Walnut Finish" />
-                </div>
-
-                <div className="input-group">
-                    <label>Dimensions <span style={{ color: 'var(--admin-danger)' }}>*</span></label>
-                    <input {...register("dimensions")} className="modern-input" placeholder="E.g. 78L x 72W x 42H inches" />
-                </div>
-
-                <div className="input-group">
-                    <label>Storage Details</label>
-                    <input {...register("storage")} className="modern-input" placeholder="E.g. Box Storage with Hydraulic Lift" />
-                </div>
-
-                <div className="input-group full-width">
-                    <label>Availability Status</label>
-                    <select {...register("in_stock")} className="modern-input">
-                        <option value={true}>In Stock (Ready to Order)</option>
-                        <option value={false}>Out of Stock</option>
-                    </select>
-                </div>
-
-                {/* SECTION: IMAGES */}
-                <div className="form-section">
-                    <h3><ImageIcon size={16} style={{ marginRight: '8px' }} /> Product Gallery</h3>
-                </div>
-
-                <div className="upload-modern-grid">
-                    <label className="upload-box-main">
-                        <input type="file" hidden accept=".webp" onChange={(e) => handleImageChange(e, 'main')} />
-                        {previews.main ? (
-                            <img src={previews.main} className="preview-img" alt="Main" />
-                        ) : (
-                            <div className="upload-inner">
-                                <Upload size={32} />
-                                <span>MAIN IMAGE</span>
-                                <p style={{ fontSize: '10px', color: '#94a3b8', margin: 0 }}>.webp only</p>
+            <form onSubmit={handleSubmit(onSubmit)} className="pf-layout">
+                <div className="pf-main">
+                    <section className="adm-card">
+                        <h3 className="adm-card-title"><Info size={18} /> Basic information</h3>
+                        <div className="pf-grid">
+                            <div className="input-group pf-full">
+                                <label htmlFor="pf-name">Product name {req}</label>
+                                <input id="pf-name" {...register("name")} className={`modern-input ${errors.name ? 'error' : ''}`} placeholder="E.g. Heritage King Size Bed" />
+                                {errors.name && <span className="error-msg">{errors.name.message}</span>}
                             </div>
-                        )}
-                    </label>
 
-                    <div className="gallery-modern">
-                        {['g1', 'g2', 'g3', 'g4'].map((key) => (
-                            <label key={key} className="upload-box-small">
-                                <input type="file" hidden accept=".webp" onChange={(e) => handleImageChange(e, key)} />
-                                {previews[key] ? (
-                                    <img src={previews[key]} className="preview-img" alt="Gallery" />
-                                ) : (
-                                    <ImageIcon size={20} color="#cbd5e1" />
-                                )}
-                            </label>
-                        ))}
-                    </div>
+                            <div className="input-group">
+                                <label htmlFor="pf-category">Category {req}</label>
+                                <select id="pf-category" {...register("category")} className="modern-input">
+                                    <option value="">Select category</option>
+                                    {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                                </select>
+                            </div>
+
+                            <div className="input-group">
+                                <label htmlFor="pf-sub">Sub-category {req}</label>
+                                <select id="pf-sub" {...register("subCategory")} className="modern-input" disabled={!selectedCategoryId}>
+                                    <option value="">{selectedCategoryId ? 'Select sub-category' : 'Choose a category first'}</option>
+                                    {subCategoriesList.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+                                </select>
+                            </div>
+
+                            <div className="input-group pf-full">
+                                <label htmlFor="pf-desc">Description {req}</label>
+                                <textarea id="pf-desc" {...register("description")} className="modern-input" rows={5} placeholder="Describe the wood quality, design and comfort…"></textarea>
+                                {errors.description && <span className="error-msg">{errors.description.message}</span>}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="adm-card">
+                        <h3 className="adm-card-title"><Box size={18} /> Specifications</h3>
+                        <div className="pf-grid">
+                            <div className="input-group">
+                                <label htmlFor="pf-material">Material {req}</label>
+                                <input id="pf-material" {...register("material")} className="modern-input" placeholder="E.g. A Grade Teakwood" />
+                            </div>
+
+                            <div className="input-group">
+                                <label htmlFor="pf-color">Colour / finish {req}</label>
+                                <input id="pf-color" {...register("color")} className="modern-input" placeholder="E.g. Walnut Finish" />
+                            </div>
+
+                            <div className="input-group">
+                                <label htmlFor="pf-dim">Dimensions {req}</label>
+                                <input id="pf-dim" {...register("dimensions")} className="modern-input" placeholder="E.g. 78L x 72W x 42H inches" />
+                            </div>
+
+                            <div className="input-group">
+                                <label htmlFor="pf-storage">Storage details</label>
+                                <input id="pf-storage" {...register("storage")} className="modern-input" placeholder="E.g. Box storage with hydraulic lift" />
+                            </div>
+                        </div>
+                    </section>
                 </div>
 
-                <div className="submit-wrap-modern">
-                    <button type="submit" className="btn-publish" disabled={isSubmitting}>
-                        {isSubmitting ? 'UPLOADING...' : 'PUBLISH PRODUCT'}
-                    </button>
-                </div>
+                <aside className="pf-side">
+                    <section className="adm-card">
+                        <h3 className="adm-card-title"><ImageIcon size={18} /> Photos</h3>
+                        <p className="pf-hint">The main photo shows on product cards. Add up to 4 more for the product page. <strong>.webp files only.</strong></p>
+
+                        <div className="pf-photos">
+                            {PHOTO_SLOTS.map(({ key, label }) => (
+                                <div key={key} className={`pf-photo ${key === 'main' ? 'pf-photo-main' : ''}`}>
+                                    <label className={`pf-photo-box ${previews[key] ? 'has-image' : ''}`} title={label}>
+                                        <input
+                                            type="file"
+                                            className="pf-file-input"
+                                            accept=".webp"
+                                            aria-label={label}
+                                            onChange={(e) => handleImageChange(e, key)}
+                                        />
+                                        {previews[key] ? (
+                                            <>
+                                                <img src={previews[key]} alt={label} />
+                                                <span className="pf-photo-overlay"><Upload size={13} /> Change</span>
+                                            </>
+                                        ) : key === 'main' ? (
+                                            <span className="pf-photo-empty">
+                                                <Upload size={24} />
+                                                <span>Upload main photo</span>
+                                                Click to choose a .webp file
+                                            </span>
+                                        ) : (
+                                            <span className="pf-photo-empty"><ImageIcon size={18} /></span>
+                                        )}
+                                    </label>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    <section className="adm-card pf-publish">
+                        <div className="input-group">
+                            <label htmlFor="pf-stock">Availability</label>
+                            <select id="pf-stock" {...register("in_stock")} className="modern-input">
+                                <option value={true}>In stock (ready to order)</option>
+                                <option value={false}>Out of stock</option>
+                            </select>
+                        </div>
+                        <button type="submit" className="btn-primary pf-submit" disabled={isSubmitting}>
+                            {isSubmitting ? 'Uploading…' : 'Publish product'}
+                        </button>
+                    </section>
+                </aside>
             </form>
         </div>
     );

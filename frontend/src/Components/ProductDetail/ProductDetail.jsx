@@ -4,10 +4,28 @@ import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Form, Input, Button, Rate, message as antMessage, Spin } from 'antd';
-import { WhatsAppOutlined } from '@ant-design/icons';
+import { ChevronRight } from 'lucide-react';
 import { SITE_CONTENT } from '../../constants/content';
 import WhatsAppEnquiryButton from '../WhatsAppEnquiryButton/WhatsAppEnquiryButton';
+import NotFound from '../NotFound/NotFound';
+import { ProductTile } from '../ProductTile/ProductTile';
+import WhatsAppIcon from '../Marutham/WhatsAppIcon';
+import { displayName } from '../Marutham/catalog';
+import ReviewStars, { formatReviewDate, averageRating as getAverageRating } from '../Reviews/ReviewStars';
 import './ProductDetail.css';
+
+// An old or mistyped product link (the product was removed or renamed).
+const ProductNotFound = () => (
+  <NotFound
+    code={null}
+    eyebrow="Product not found"
+    title={<>This piece is <em>no longer listed</em></>}
+    text="It may have been sold, renamed or removed. Browse our collections for similar designs, or ask us — most pieces can be made to order."
+  />
+);
+
+// How many reviews show before "Show all reviews".
+const REVIEWS_SHOWN = 4;
 
 const reviewSchema = yup.object().shape({
   rating: yup.number().min(1, "Please provide a rating").required("Rating is required"),
@@ -20,7 +38,9 @@ const reviewSchema = yup.object().shape({
 const ProductDetail = () => {
   const { productSlug } = useParams();
   const [product, setProduct] = useState(null);
-  // const [reviews, setReviews] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [showAllReviews, setShowAllReviews] = useState(false);
   const [relatedProducts, setRelatedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
@@ -117,6 +137,26 @@ const ProductDetail = () => {
     return () => { cancelled = true; };
   }, [product]);
 
+  // Approved customer reviews for this product (the API only returns
+  // approved ones to the public). Name, date, rating, subject and the
+  // review text are shown; email and phone never are.
+  useEffect(() => {
+    setShowAllReviews(false);
+    if (!product) { setReviews([]); return undefined; }
+    let cancelled = false;
+    setReviewsLoading(true);
+    fetch(`${SITE_CONTENT.api.base}/api/reviews/?product=${product.id}`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (cancelled) return;
+        const items = Array.isArray(data) ? data : (data.results || []);
+        setReviews(items.filter((r) => r.is_approved !== false));
+      })
+      .catch(() => { if (!cancelled) setReviews([]); })
+      .finally(() => { if (!cancelled) setReviewsLoading(false); });
+    return () => { cancelled = true; };
+  }, [product]);
+
   // Gallery Images definition moved up
   const galleryImages = React.useMemo(() => product 
     ? [product.main_image, product.image2, product.image3, product.image4, product.image5]
@@ -210,6 +250,8 @@ const ProductDetail = () => {
     }
   };
 
+  const averageRating = getAverageRating(reviews);
+
   if (loading) {
     return (
       <div className="detail-loader">
@@ -220,29 +262,25 @@ const ProductDetail = () => {
     );
   }
 
+  if (errorMsg === "Product not found") {
+    return <ProductNotFound />;
+  }
+
   if (errorMsg) {
     return (
       <div className="detail-error-container">
         <div className="error-icon">⚠️</div>
         <h3>{errorMsg}</h3>
-        {errorMsg !== "Product not found" && (
-          <button onClick={fetchProductAndReviews} className="retry-btn">
-            Retry Loading
-          </button>
-        )}
+        <button onClick={fetchProductAndReviews} className="retry-btn">
+          Retry Loading
+        </button>
         <Link to="/" className="back-home-btn">Go Back Home</Link>
       </div>
     );
   }
 
   if (!product) {
-    return (
-      <div className="detail-error-container">
-        <div className="error-icon">❓</div>
-        <h3>Product not found</h3>
-        <Link to="/" className="back-home-btn">Go Back Home</Link>
-      </div>
-    );
+    return <ProductNotFound />;
   }
 
 
@@ -273,13 +311,16 @@ const ProductDetail = () => {
           </div>
           <div className="thumbnail-strip">
             {galleryImages.map((img, idx) => (
-              <div
+              <button
+                type="button"
                 key={idx}
                 className={`thumb-wrap ${activeImg === img ? 'active' : ''}`}
                 onClick={() => setActiveImg(img)}
+                aria-label={`Show photo ${idx + 1} of ${galleryImages.length}`}
+                aria-pressed={activeImg === img}
               >
-                <img src={img} alt={`${product.name} thumb ${idx}`} onError={(e) => e.target.src = 'https://via.placeholder.com/150x150'} />
-              </div>
+                <img src={img} alt="" onError={(e) => e.target.src = 'https://via.placeholder.com/150x150'} />
+              </button>
             ))}
           </div>
         </div>
@@ -297,9 +338,25 @@ const ProductDetail = () => {
             ></div>
           )}
 
-          <h1 className="detail-title">{product.name}</h1>
+          <nav className="detail-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            {product.category_slug && product.category_name && (
+              <>
+                <ChevronRight size={14} aria-hidden="true" />
+                <Link to={`/category/${product.category_slug}`}>{displayName(product.category_name)}</Link>
+              </>
+            )}
+            {product.sub_category_slug && product.sub_category_name && (
+              <>
+                <ChevronRight size={14} aria-hidden="true" />
+                <Link to={`/category/${product.sub_category_slug}`}>{displayName(product.sub_category_name)}</Link>
+              </>
+            )}
+          </nav>
+
+          <h1 className="detail-title">{displayName(product.name)}</h1>
           <div className={`status-badge ${product.in_stock ? 'in-stock' : 'out-of-stock'}`}>
-            {product.in_stock ? '● In Stock' : '● Out of Stock'}
+            {product.in_stock ? 'In stock' : 'Out of stock'}
           </div>
 
           <p className="detail-desc">{product.description}</p>
@@ -308,9 +365,9 @@ const ProductDetail = () => {
             <h4 className="specs-title">Specifications</h4>
             <table className="specs-table">
               <tbody>
-                <tr><td>Category</td><td>{product.category_name} - {product.sub_category_name}</td></tr>
-                <tr><td>Material</td><td>{product.material}</td></tr>
-                <tr><td>Color</td><td>{product.color}</td></tr>
+                <tr><td>Category</td><td>{[product.category_name, product.sub_category_name].filter(Boolean).map(displayName).join(' · ')}</td></tr>
+                {product.material && <tr><td>Material</td><td>{product.material}</td></tr>}
+                {product.color && <tr><td>Color</td><td>{product.color}</td></tr>}
                 {product.dimensions && <tr><td>Dimensions</td><td>{product.dimensions}</td></tr>}
                 {product.storage && <tr><td>Storage</td><td>{product.storage}</td></tr>}
               </tbody>
@@ -323,8 +380,8 @@ const ProductDetail = () => {
               className="whatsapp-btn"
               onContact={logWhatsAppContact}
             >
-              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
-              Message Us
+              <WhatsAppIcon size={22} />
+              Message us on WhatsApp
             </WhatsAppEnquiryButton>
             <div className="feature-item">
               <div className="icon-wrap">
@@ -341,43 +398,61 @@ const ProductDetail = () => {
 
       {relatedProducts.length > 0 && (
         <section className="related-section">
-          <h3 className="related-title">You May Also Like</h3>
-          <div className="related-grid">
+          <h3 className="related-title">You may also <em>like</em></h3>
+          <div className="pt-grid related-grid">
             {relatedProducts.map((rp) => (
-              <div key={rp.id} className="related-card">
-                <Link to={`/product/${rp.slug}`} className="related-image-container">
-                  <img
-                    src={getImageUrl(rp.main_image)}
-                    alt={rp.name}
-                    onError={(e) => { e.target.src = 'https://via.placeholder.com/600x400?text=Masterpiece'; }}
-                  />
-                  <div className={`related-badge ${!rp.in_stock ? 'out-of-stock' : ''}`}>
-                    {rp.in_stock ? (rp.sub_category_name || 'Premium') : 'Out of Stock'}
-                  </div>
-                </Link>
-                <div className="related-details">
-                  <div className="related-mat">{rp.material}</div>
-                  <h4 className="related-name">{rp.name}</h4>
-                  <p className="related-brief">{rp.description?.substring(0, 85)}...</p>
-                  <div className="related-card-footer">
-                    <Link to={`/product/${rp.slug}`} className="related-btn related-view-btn">
-                      View Details <span>→</span>
-                    </Link>
-                    <WhatsAppEnquiryButton
-                      productName={rp.name}
-                      className="related-btn related-whatsapp-btn"
-                      onContact={logWhatsAppContact}
-                    >
-                      <WhatsAppOutlined />
-                      Contact Us
-                    </WhatsAppEnquiryButton>
-                  </div>
-                </div>
-              </div>
+              <ProductTile key={rp.id} product={rp} />
             ))}
           </div>
         </section>
       )}
+
+      <section className="pd-reviews" aria-labelledby="pd-reviews-title">
+        <div className="pd-reviews-head">
+          <h3 id="pd-reviews-title" className="pd-reviews-title">Customer <em>reviews</em></h3>
+          {reviews.length > 0 && (
+            <div className="pd-reviews-summary">
+              <ReviewStars value={averageRating} className="pd-stars" />
+              <strong>{averageRating.toFixed(1)}</strong>
+              <span>· {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}</span>
+            </div>
+          )}
+        </div>
+
+        {reviewsLoading ? (
+          <p className="pd-reviews-empty">Loading reviews…</p>
+        ) : reviews.length === 0 ? (
+          <p className="pd-reviews-empty">
+            No reviews for this piece yet. Bought it from us? Be the first to share your experience below.
+          </p>
+        ) : (
+          <>
+            <div className="pd-reviews-grid">
+              {(showAllReviews ? reviews : reviews.slice(0, REVIEWS_SHOWN)).map((r) => (
+                <article key={r.id} className="pd-review">
+                  <div className="pd-review-top">
+                    <ReviewStars value={Number(r.rating) || 0} className="pd-stars" />
+                    {formatReviewDate(r.created_at) && (
+                      <time dateTime={r.created_at}>{formatReviewDate(r.created_at)}</time>
+                    )}
+                  </div>
+                  {r.subject && <h4 className="pd-review-subject">{r.subject}</h4>}
+                  <p className="pd-review-text">{r.review}</p>
+                  <div className="pd-review-author">
+                    <span className="pd-review-avatar" aria-hidden="true">{(r.name || '?').trim().charAt(0).toUpperCase()}</span>
+                    <span>{r.name}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {!showAllReviews && reviews.length > REVIEWS_SHOWN && (
+              <button type="button" className="pd-reviews-more" onClick={() => setShowAllReviews(true)}>
+                Show all {reviews.length} reviews
+              </button>
+            )}
+          </>
+        )}
+      </section>
 
       <section className="reviews-section-minimal">
         <div className="review-form-wrap centered">

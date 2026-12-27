@@ -18,23 +18,26 @@ const FurnitureMaking = () => {
 
     useEffect(() => {
         window.scrollTo(0, 0);
-        
-        const timer = setTimeout(() => {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.2 });
 
-            const stepRows = document.querySelectorAll('.step-row');
-            stepRows.forEach(el => observer.observe(el));
+        // Each step fades in once, as soon as it starts to scroll into view.
+        const stepRows = timelineRef.current
+            ? timelineRef.current.querySelectorAll('.step-row')
+            : [];
+        if (!('IntersectionObserver' in window)) {
+            stepRows.forEach(el => el.classList.add('visible'));
+            return undefined;
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
 
-            return () => observer.disconnect();
-        }, 400);
-
-        return () => clearTimeout(timer);
+        stepRows.forEach(el => observer.observe(el));
+        return () => observer.disconnect();
     }, []);
 
     return (
@@ -58,9 +61,12 @@ const FurnitureMaking = () => {
                 ))}
                 <div className="slider-dots">
                     {slides.map((_, idx) => (
-                        <button 
-                            key={idx} 
+                        <button
+                            key={idx}
+                            type="button"
                             className={`dot ${idx === currentSlide ? 'active' : ''}`}
+                            aria-label={`Show slide ${idx + 1} of ${slides.length}`}
+                            aria-current={idx === currentSlide ? 'true' : undefined}
                             onClick={() => setCurrentSlide(idx)}
                         ></button>
                     ))}
@@ -83,25 +89,21 @@ const FurnitureMaking = () => {
                                 <h3 className="step-main-title">{step.title}</h3>
                             </div>
                             <div className="step-body">
-                                {idx % 2 === 0 ? (
-                                    <>
-                                        <div className="step-visual">
-                                            <img src={step.img} alt={step.title} />
-                                        </div>
-                                        <div className="step-details">
-                                            <p>{step.desc}</p>
-                                        </div>
-                                    </>
-                                ) : (
-                                    <>
-                                        <div className="step-details">
-                                            <p>{step.desc}</p>
-                                        </div>
-                                        <div className="step-visual">
-                                            <img src={step.img} alt={step.title} />
-                                        </div>
-                                    </>
-                                )}
+                                <div className="step-visual">
+                                    <img src={step.img} alt={step.title} loading="lazy" />
+                                </div>
+                                <div className="step-details">
+                                    {step.lead && <p className="step-lead">{step.lead}</p>}
+                                    {step.points?.length ? (
+                                        <ul className="step-points">
+                                            {step.points.map(point => (
+                                                <li key={point}>{point}</li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        step.desc && <p>{step.desc}</p>
+                                    )}
+                                </div>
                             </div>
                             <div className="tree-dot"></div>
                         </div>

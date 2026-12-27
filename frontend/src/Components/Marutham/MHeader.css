@@ -113,6 +113,7 @@ html[data-site="sri-sabari"] .mt-brand-sub {
   font-weight: 600;
   color: var(--mt-ink);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -516,11 +517,16 @@ html[data-site="sri-sabari"] .mt-brand-sub {
   flex-direction: column;
   background: var(--mt-ivory);
   transform: translateX(100%);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  /* hidden (not just off-screen) while closed, so keyboard Tab and screen
+     readers don't land on its links; visibility flips after the slide-out */
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
   font-family: var(--mt-body);
 }
 
 .mt-drawer.is-open {
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   transform: none;
   box-shadow: -30px 0 60px -30px rgba(var(--mt-navy-ink-rgb), 0.6);
 }
@@ -699,5 +705,31 @@ html[data-site="sri-sabari"] .mt-brand-sub {
   html[data-site="sri-sabari"] .mt-brand-sub {
     font-size: 8.5px;
     letter-spacing: 0.14em;
+  }
+}
+
+/* Small phones (360px wide): the Sri Sabari name is wider than Marutham's
+   and pushed the menu button 18px past the header's edge. */
+@media (max-width: 380px) {
+  .mt-header-inner {
+    gap: 10px;
+  }
+
+  .mt-header-actions {
+    gap: 6px;
+  }
+
+  html[data-site="sri-sabari"] .mt-brand {
+    gap: 10px;
+  }
+
+  html[data-site="sri-sabari"] .mt-brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  html[data-site="sri-sabari"] .mt-brand-name {
+    font-size: 15px;
+    letter-spacing: 0.02em;
   }
 }

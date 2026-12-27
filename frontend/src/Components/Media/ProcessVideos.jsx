@@ -3,7 +3,7 @@ import { SITE_CONTENT } from '../../constants/content';
 import './ProcessVideos.css';
 
 // "Our Making Process Videos" — the furniture-making videos added from
-// Admin → Making Videos. Shown on the Gallery page.
+// Admin → Gallery → Furniture Making Videos. Shown on the Gallery page.
 const ProcessVideos = () => {
     const [publishedVideos, setPublishedVideos] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -44,7 +44,7 @@ const ProcessVideos = () => {
                             }
                         }}>
                             <div className="video-wrap">
-                                <img src={p.thumbnail || "https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=800&q=80"} alt={p.title} />
+                                <img src={p.thumbnail || "https://images.unsplash.com/photo-1679797850019-3d0d8659a695?w=800&q=80&fit=crop"} alt={p.title} />
                                 <div className="process-video-overlay">
                                     {p.youtube_url ? (
                                         <span className="watch-yt">Watch on <strong>YouTube</strong></span>

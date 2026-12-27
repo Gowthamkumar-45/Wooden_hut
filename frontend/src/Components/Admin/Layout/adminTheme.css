@@ -1,0 +1,799 @@
+/* =====================================================================
+   Admin panel — shared look for every page.
+   Loaded after the page stylesheets (AdminLayout imports it), so these
+   rules line the pages up on one system: same page edges, cards, tables,
+   form fields, buttons and pills, in the storefront's brand colours.
+   Page-specific layout stays in each page's own stylesheet.
+   ===================================================================== */
+
+/* ---------- page frame: .admin-content does the padding now ---------- */
+
+.admin-content > .track-orders-container,
+.admin-content > .contact-logs-container,
+.admin-content > .category-manager-container,
+.admin-content > .user-manager-container,
+.admin-content > .product-list-page,
+.admin-content > .edit-product-page,
+.admin-content > .dashboard-container,
+.admin-content > .gallery-manager,
+.admin-content > .product-form-page {
+  padding: 0;
+  background: transparent;
+  min-height: 0;
+  max-width: 1440px;
+  font-family: var(--adm-font);
+}
+
+/* ---------- building blocks for pages ---------- */
+
+.adm-card,
+.admin-layout .form-card,
+.admin-layout .user-create-card,
+.admin-layout .user-list-card,
+.admin-layout .existing-categories,
+.admin-layout .list-container,
+.admin-layout .edit-premium-form-card {
+  background: var(--adm-card);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+}
+
+.adm-card {
+  padding: 24px;
+}
+
+.adm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.adm-toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-card-title,
+.admin-layout .form-card h3,
+.admin-layout .user-create-card h3,
+.admin-layout .user-list-card h3,
+.admin-layout .existing-categories h3,
+.admin-layout .form-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-family: var(--adm-font);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--adm-text);
+}
+
+.adm-card-title svg,
+.admin-layout .form-card h3 svg,
+.admin-layout .user-create-card h3 svg,
+.admin-layout .form-section h3 svg {
+  color: var(--adm-primary);
+  flex-shrink: 0;
+}
+
+.adm-muted {
+  color: var(--adm-muted);
+}
+
+/* ---------- buttons (plain-HTML buttons used by older pages) ---------- */
+
+.admin-layout .btn-primary,
+.admin-layout .submit-btn,
+.admin-layout .refresh-btn-main,
+.admin-layout .sync-btn,
+.admin-layout .refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-family: var(--adm-font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+}
+
+.admin-layout .btn-primary,
+.admin-layout .submit-btn {
+  background: var(--adm-primary);
+  border: 1px solid var(--adm-primary);
+  color: #fff;
+}
+
+.admin-layout .btn-primary:hover:not(:disabled),
+.admin-layout .submit-btn:hover:not(:disabled) {
+  background: var(--adm-primary-dark);
+  border-color: var(--adm-primary-dark);
+  transform: none;
+  box-shadow: none;
+}
+
+.admin-layout .btn-primary:disabled,
+.admin-layout .submit-btn:disabled {
+  background: rgba(var(--adm-primary-rgb), 0.35);
+  border-color: transparent;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.admin-layout .refresh-btn-main,
+.admin-layout .sync-btn,
+.admin-layout .refresh-btn {
+  background: #fff;
+  border: 1px solid var(--adm-border);
+  color: var(--adm-text);
+}
+
+.admin-layout .refresh-btn-main:hover,
+.admin-layout .sync-btn:hover,
+.admin-layout .refresh-btn:hover {
+  background: rgba(var(--adm-primary-rgb), 0.05);
+  border-color: var(--adm-primary);
+  color: var(--adm-primary);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- form fields (plain-HTML inputs used by older pages) ---------- */
+
+.admin-layout .modern-input,
+.admin-layout select.modern-input,
+.admin-layout textarea.modern-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--adm-text);
+  font-family: var(--adm-font);
+  font-size: 14.5px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-layout textarea.modern-input {
+  min-height: 110px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.admin-layout .modern-input::placeholder {
+  color: #A8A29E;
+}
+
+.admin-layout .modern-input:focus {
+  outline: none;
+  border-color: var(--adm-primary);
+  box-shadow: 0 0 0 3px rgba(var(--adm-primary-rgb), 0.12);
+  background: #fff;
+}
+
+.admin-layout .modern-input:disabled {
+  background: var(--adm-soft);
+  color: var(--adm-muted);
+}
+
+.admin-layout .modern-input.error {
+  border-color: var(--admin-danger);
+}
+
+.admin-layout .input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--adm-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--adm-text);
+}
+
+.admin-layout .error-msg {
+  font-size: 12.5px;
+  color: var(--admin-danger);
+}
+
+/* ---------- branch switch + sub-tabs (Orders, Customer Logs) ---------- */
+
+.admin-layout .admin-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-layout .branch-nav-pill {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--adm-border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.admin-layout .nav-pill-item {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--adm-muted);
+  font-family: var(--adm-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.admin-layout .nav-pill-item:hover:not(:disabled) {
+  color: var(--adm-text);
+  background: var(--adm-soft);
+}
+
+.admin-layout .nav-pill-item.active {
+  background: var(--adm-primary);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ---------- tables ---------- */
+
+/* Wide tables scroll sideways inside their card on small screens instead
+   of being cut off. */
+.admin-content .ant-table-content,
+.admin-content .ant-table-body,
+.admin-layout .table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-layout .ant-table-wrapper .ant-table {
+  border-radius: var(--adm-radius);
+}
+
+.admin-layout .ant-table-thead > tr > th,
+.admin-layout .orders-table th,
+.admin-layout .logs-table th {
+  font-family: var(--adm-font);
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  color: var(--adm-muted) !important;
+  background: var(--adm-soft) !important;
+}
+
+.admin-layout .table-wrapper {
+  background: #fff;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius);
+  box-shadow: var(--adm-shadow);
+}
+
+.admin-layout .orders-table td,
+.admin-layout .logs-table td {
+  border-bottom-color: var(--adm-border);
+}
+
+.admin-layout .orders-table tbody tr:hover td,
+.admin-layout .logs-table tbody tr:hover td {
+  background: var(--adm-soft);
+}
+
+.admin-layout .orders-table th,
+.admin-layout .logs-table th {
+  white-space: nowrap;
+}
+
+.admin-layout .logs-table th {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--adm-border);
+  border-right-color: transparent;
+}
+
+.admin-layout .logs-table td {
+  border-right-color: transparent;
+}
+
+/* ---------- tabs ---------- */
+
+.admin-layout .ant-tabs-top > .ant-tabs-nav::before {
+  border-bottom-color: var(--adm-border);
+}
+
+.admin-layout .ant-tabs .ant-tabs-tab {
+  font-weight: 500;
+}
+
+.admin-layout .ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  font-weight: 600;
+}
+
+/* ---------- pagination (older pages) ---------- */
+
+.admin-layout .pag-btn,
+.admin-layout .pag-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border-color: var(--adm-border);
+  font-size: 14px;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.admin-layout .pag-num.active {
+  background: var(--adm-primary);
+  border-color: var(--adm-primary);
+  color: #fff;
+}
+
+/* ---------- Add / Edit Product form ----------
+   Two columns: details on the left, photos + save on the right.
+   Both pages put .product-form-page on their root. */
+
+.admin-layout .adm-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 6px 0;
+  color: var(--adm-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.admin-layout .adm-back-link:hover {
+  color: var(--adm-primary);
+}
+
+.admin-layout .adm-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 320px;
+  color: var(--adm-muted);
+  font-size: 14px;
+}
+
+.product-form-page .pf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.product-form-page .pf-main,
+.product-form-page .pf-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.product-form-page .pf-side {
+  position: sticky;
+  top: 0;
+}
+
+.product-form-page .pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.product-form-page .pf-full {
+  grid-column: 1 / -1;
+}
+
+.product-form-page .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  margin-bottom: 0; /* CategoryManager.css adds a global 16px */
+}
+
+.product-form-page .error-msg {
+  margin-top: 6px;
+}
+
+/* antd fields (Edit Product) */
+.product-form-page .pf-grid .ant-form-item,
+.product-form-page .pf-publish .ant-form-item {
+  margin: 0;
+}
+
+.product-form-page .ant-form-item-label > label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.product-form-page .pf-req {
+  margin-left: 2px;
+  color: var(--adm-danger);
+}
+
+.product-form-page .pf-hint {
+  margin: -8px 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--adm-muted);
+}
+
+.product-form-page .pf-hint strong {
+  color: var(--adm-text);
+  font-weight: 600;
+}
+
+/* photo pickers */
+.product-form-page .pf-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.product-form-page .pf-photo {
+  position: relative;
+  min-width: 0;
+}
+
+.product-form-page .pf-photo-main {
+  grid-column: 1 / -1;
+}
+
+.product-form-page .pf-photo-upload,
+.product-form-page .pf-photo-upload .ant-upload,
+.product-form-page .pf-photo-upload .ant-upload-select {
+  display: block;
+  width: 100%;
+}
+
+.product-form-page .pf-photo-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1.5px dashed var(--adm-border);
+  border-radius: 10px;
+  background: var(--adm-soft);
+  color: var(--adm-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.product-form-page .pf-photo-main .pf-photo-box {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+}
+
+.product-form-page .pf-photo-box.has-image {
+  border-style: solid;
+  background: #fff;
+}
+
+.product-form-page .pf-photo-box:hover,
+.product-form-page .pf-photo-box:focus-within,
+.product-form-page .pf-photo-upload .ant-upload:focus-visible .pf-photo-box {
+  border-color: var(--adm-primary);
+  background: rgba(var(--adm-primary-rgb), 0.05);
+}
+
+.product-form-page .pf-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-form-page .pf-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.product-form-page .pf-photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.product-form-page .pf-photo-empty svg {
+  color: var(--adm-primary);
+}
+
+.product-form-page .pf-photo-main .pf-photo-empty span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.product-form-page .pf-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 6px;
+  background: rgba(17, 17, 17, 0.62);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.product-form-page .pf-photo-box:hover .pf-photo-overlay,
+.product-form-page .pf-photo-box:focus-within .pf-photo-overlay {
+  opacity: 1;
+}
+
+.product-form-page .pf-photo-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--adm-success);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.product-form-page .pf-photo-undo {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--adm-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--adm-text);
+  cursor: pointer;
+}
+
+.product-form-page .pf-photo-undo:hover {
+  border-color: var(--adm-danger);
+  color: var(--adm-danger);
+}
+
+/* publish / save */
+.product-form-page .pf-publish {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-layout .product-form-page .pf-submit {
+  width: 100%;
+  height: 46px;
+  font-size: 15px;
+}
+
+.admin-layout .product-form-page .pf-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .product-form-page .pf-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-form-page .pf-side {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 700px) {
+  .product-form-page .pf-grid,
+  .product-form-page .pf-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-form-page .pf-layout,
+  .product-form-page .pf-main,
+  .product-form-page .pf-side {
+    gap: 16px;
+  }
+}
+
+/* ---------- Orders / Customer Logs: header, tabs, counter ---------- */
+
+.admin-layout .header-right {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.admin-layout .admin-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--adm-text);
+  font-family: var(--adm-font);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.admin-layout .admin-refresh-btn:hover {
+  background: rgba(var(--adm-primary-rgb), 0.05);
+  border-color: var(--adm-primary);
+  color: var(--adm-primary);
+  box-shadow: none;
+  transform: none;
+}
+
+/* the tab row scrolls sideways on phones instead of squashing/wrapping */
+.admin-layout .track-tabs-row {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--adm-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.admin-layout .track-tabs-row::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-layout .tabs-group {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.admin-layout .track-tab {
+  flex-shrink: 0;
+  padding: 12px 14px;
+  font-family: var(--adm-font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--adm-muted);
+}
+
+.admin-layout .track-tab svg {
+  width: 16px;
+  height: 16px;
+}
+
+.admin-layout .track-tab:hover {
+  color: var(--adm-text);
+}
+
+.admin-layout .track-tab.active {
+  color: var(--adm-primary);
+  font-weight: 600;
+}
+
+.admin-layout .track-tab.active::after {
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--adm-primary);
+}
+
+.admin-layout .active-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(var(--adm-primary-rgb), 0.22);
+  border-radius: 999px;
+  background: rgba(var(--adm-primary-rgb), 0.06);
+  color: var(--adm-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  /* Refresh / Sync become icon-only; the label stays for screen readers */
+  .admin-layout .admin-refresh-btn {
+    width: 40px;
+    padding: 0;
+  }
+
+  .admin-layout .admin-refresh-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .admin-layout .track-tab {
+    padding: 12px 10px;
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- tags ---------- */
+
+.admin-layout .ant-tag.adm-tag {
+  margin: 0;
+  padding: 1px 10px;
+  border: 1px solid var(--adm-border);
+  border-radius: 999px;
+  background: var(--adm-soft);
+  color: var(--adm-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.admin-layout .ant-tag.adm-tag--primary {
+  border-color: rgba(var(--adm-primary-rgb), 0.25);
+  background: rgba(var(--adm-primary-rgb), 0.07);
+  color: var(--adm-primary);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 600px) {
+  .adm-card {
+    padding: 18px 16px;
+  }
+
+  .admin-layout .admin-page-header > * {
+    max-width: 100%;
+  }
+}

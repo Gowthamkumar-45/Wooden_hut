@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { WhatsAppOutlined, ArrowDownOutlined } from '@ant-design/icons';
+import { ArrowDownOutlined } from '@ant-design/icons';
 import { categoryData } from '../../constants/data';
 import { SITE_CONTENT, MAIN_CATEGORIES } from '../../constants/content';
-import WhatsAppEnquiryButton from '../WhatsAppEnquiryButton/WhatsAppEnquiryButton';
+import ProductTileGrid from '../ProductTile/ProductTile';
 import './CategoryPage.css';
 
 // The only slugs that are ever main categories — anything else is a
@@ -33,18 +33,6 @@ const CategoryPage = () => {
       })
       .catch(() => setSubCategoryParents({}));
   }, []);
-
-  const logWhatsAppContact = async (productName, branch) => {
-    try {
-      await fetch(`${SITE_CONTENT.api.base}/api/whatsapp-contacts/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product_name: productName, branch })
-      });
-    } catch (err) {
-      console.error("Failed to log contact:", err);
-    }
-  };
 
   // Nav links always carry the real, current slug (no aliasing needed —
   // an alias table here would risk hijacking a legitimate admin-created
@@ -100,14 +88,6 @@ const CategoryPage = () => {
     fetchProducts();
   }, [categoryId, dbCategorySlug, isSubCategory, resolvedSlug]);
 
-  const getImageUrl = (path) => {
-    if (!path) return 'https://via.placeholder.com/600x400?text=No+Image';
-    if (path.startsWith('http')) return path;
-    const base = SITE_CONTENT.api.base.endsWith('/') ? SITE_CONTENT.api.base.slice(0, -1) : SITE_CONTENT.api.base;
-    const imgPath = path.startsWith('/') ? path : `/${path}`;
-    return `${base}${imgPath}`;
-  };
-
   return (
     <div className="category-page-container">
       <section className="category-hero">
@@ -137,65 +117,27 @@ const CategoryPage = () => {
         <div className="variety-header">
           <div className="header-label">{categoryInfo.label}</div>
           <h2 className="header-title">Explore <em>Varieties</em></h2>
+          {!loading && products.length > 0 && (
+            <p className="header-count">{products.length} {products.length === 1 ? 'design' : 'designs'} · Made to order</p>
+          )}
         </div>
 
         {loading ? (
           <div className="loader-container">
             <div className="premium-loader"></div>
-            <p>Fetching your masterpieces...</p>
+            <p>Loading designs…</p>
           </div>
         ) : (
-          <div className="products-grid">
-            {products.length > 0 ? (
-              products.map(product => (
-                <div key={product.id} className="product-card">
-                  {/* Previously only the small "View Details" link below
-                      navigated — the image itself did nothing on click.
-                      Wrapping it in a Link (like Home.jsx's cards already
-                      do) makes the image itself open the product page too. */}
-                  <Link to={`/product/${product.slug}`} className="product-image-container">
-                    <img
-                      src={getImageUrl(product.main_image)}
-                      alt={product.name}
-                      onError={(e) => {
-                        if (e.target.src !== 'https://via.placeholder.com/600x400?text=Masterpiece') {
-                          e.target.src = 'https://via.placeholder.com/600x400?text=Masterpiece';
-                        }
-                      }}
-                    />
-                    <div className={`product-badge ${!product.in_stock ? 'out-of-stock' : ''}`}>
-                      {product.in_stock ? (product.sub_category_name || 'Premium') : 'Out of Stock'}
-                    </div>
-                  </Link>
-                  <div className="product-details">
-                    <div className="product-mat">{product.material}</div>
-                    <h3 className="product-name">{product.name}</h3>
-                    <p className="product-brief">{product.description?.substring(0, 85)}...</p>
-                    <div className="product-card-footer">
-                      <Link to={`/product/${product.slug}`} className="product-btn view-details-btn">
-                        View Details <span>→</span>
-                      </Link>
-                       <WhatsAppEnquiryButton
-                        productName={product.name}
-                        className="product-btn whatsapp-btn"
-                        onContact={logWhatsAppContact}
-                      >
-                        <WhatsAppOutlined />
-                        Contact Us
-                      </WhatsAppEnquiryButton>
-                    </div>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="no-products">
-                <div className="no-data-icon">🪑</div>
-                <h3>No masterpieces here yet</h3>
-                <p>We are currently updating our {categoryInfo.name} collection. Please check back soon!</p>
-                <Link to="/" className="back-home-minimal">Return Home</Link>
-              </div>
-            )}
-          </div>
+          products.length > 0 ? (
+            <ProductTileGrid key={resolvedSlug} products={products} />
+          ) : (
+            <div className="no-products">
+              <div className="no-data-icon">🪑</div>
+              <h3>No designs here yet</h3>
+              <p>We are currently updating our {categoryInfo.name} collection. Please check back soon, or message us on WhatsApp — most pieces can be made to order.</p>
+              <Link to="/" className="back-home-minimal">Return Home</Link>
+            </div>
+          )
         )}
       </section>
     </div>

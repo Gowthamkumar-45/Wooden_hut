@@ -1,5 +1,7 @@
 import React from 'react';
 import { openWhatsApp, callBranch } from '../../utils/contactActions';
+import { SITE_CONTENT } from '../../constants/content';
+import { InstagramIcon, FacebookIcon } from '../SocialIcons/SocialIcons';
 import './FloatingContact.css';
 
 const FloatingContact = () => {
@@ -32,6 +34,32 @@ const FloatingContact = () => {
           <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1zM18 7h2c.6 0 1-.4 1-1s-.4-1-1-1h-2c-.6 0-1 .4-1 1s-.4 1 1 1zm-3 4h5c.6 0 1-.4 1-1s-.4-1-1-1h-5c-.6 0-1 .4-1 1s-.4 1 1 1z" />
         </svg>
       </button>
+
+      {/* INSTAGRAM & FACEBOOK — this storefront's own pages (constants/sites.js) */}
+      {SITE_CONTENT.social.instagram && (
+        <a
+          href={SITE_CONTENT.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="contact-bubble-btn instagram-action"
+          aria-label="Follow us on Instagram"
+          title="Instagram"
+        >
+          <InstagramIcon size={24} />
+        </a>
+      )}
+      {SITE_CONTENT.social.facebook && (
+        <a
+          href={SITE_CONTENT.social.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="contact-bubble-btn facebook-action"
+          aria-label="Follow us on Facebook"
+          title="Facebook"
+        >
+          <FacebookIcon size={24} />
+        </a>
+      )}
 
     </div>
   );

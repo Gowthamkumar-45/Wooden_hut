@@ -28,7 +28,32 @@ import {
   Eye
 } from 'lucide-react';
 import { SITE_CONTENT } from '../../../constants/content';
+import { ADMIN_PALETTE, STATUS_COLORS } from '../Layout/adminConfig';
+import { previewStore } from '../Layout/adminSession';
 import './Dashboard.css';
+
+// One restrained palette for the whole dashboard: the storefront's brand
+// colour for ordinary figures, and green / amber / red only where the
+// number is a status (in stock, pending, cancelled…).
+const C = {
+  brand: ADMIN_PALETTE.primary,
+  accent: ADMIN_PALETTE.accent,
+  muted: ADMIN_PALETTE.textMuted,
+  grid: ADMIN_PALETTE.border,
+  ...STATUS_COLORS
+};
+
+// The server sends its own colours with the channel split — use ours.
+const CHANNEL_COLORS = {
+  'WhatsApp': C.success,
+  'Web Inquiries': C.brand,
+  'Feedback': C.accent
+};
+
+const AXIS_TICK = { fill: C.muted, fontSize: 12 };
+
+// Legend labels in plain text colour (recharts colours them like the series).
+const legendText = (value) => <span style={{ color: C.muted, fontSize: 13 }}>{value}</span>;
 
 // Counts a card's number up from 0 to its real value once that row's data
 // is ready — reset back to 0 while `loading` is true, so switching a row's
@@ -74,7 +99,7 @@ function CircleRing({ color, size = 46, loading, delay = 0 }) {
   }, [loading, delay]);
 
   return (
-    <svg width={size} height={size} className="card-ring-svg">
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="card-ring-svg" aria-hidden="true">
       <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color + '22'} strokeWidth="2.5" />
       <circle
         cx={size / 2} cy={size / 2} r={r} fill="none"
@@ -121,10 +146,18 @@ function StatCard({ card, isLoading, index }) {
             {card.icon}
           </div>
         </div>
-        <div className={`trend-badge ${card.isUp ? 'up' : 'down'}`}>
-          {card.isUp ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
-          {card.trend}
-        </div>
+        {/* '+0%' is a placeholder on cards that have no real trend yet —
+            showing it (with a red arrow on some) only adds noise. */}
+        {card.trend !== '+0%' && (
+          card.trend === '0%' ? (
+            <div className="trend-badge flat" title="No change from the previous period">0%</div>
+          ) : (
+            <div className={`trend-badge ${card.isUp ? 'up' : 'down'}`}>
+              {card.isUp ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
+              {card.trend}
+            </div>
+          )
+        )}
       </div>
       <div className="card-content">
         <span className="card-title">{card.title}</span>
@@ -194,9 +227,9 @@ const Dashboard = () => {
   ]);
 
   const [trafficData, setTrafficData] = useState([
-    { name: 'WhatsApp', value: 0, color: '#22c55e' },
-    { name: 'Web Inquiries', value: 0, color: '#7c3aed' },
-    { name: 'Feedback', value: 0, color: '#f59e0b' },
+    { name: 'WhatsApp', value: 0 },
+    { name: 'Web Inquiries', value: 0 },
+    { name: 'Feedback', value: 0 },
   ]);
 
   const [productSalesData, setProductSalesData] = useState([
@@ -430,14 +463,11 @@ const Dashboard = () => {
       trend: `${stats.visitor_trend > 0 ? '+' : ''}${stats.visitor_trend}%`,
       isUp: stats.visitor_trend >= 0,
       icon: <Eye size={20} />,
-      color: '#0891b2',
+      color: C.brand,
       // Not an internal admin route — visitors are people on the live
       // storefront, so this opens it the same way the header's own
       // "Preview Store" button does.
-      onClick: () => {
-        localStorage.setItem('admin_preview', 'true');
-        window.open('/?preview=true', '_blank');
-      }
+      onClick: () => previewStore('/')
     },
     {
       title: 'Total Products',
@@ -445,7 +475,7 @@ const Dashboard = () => {
       trend: `${stats.product_trend > 0 ? '+' : ''}${stats.product_trend}%`,
       isUp: stats.product_trend >= 0,
       icon: <Package size={20} />,
-      color: '#7c3aed',
+      color: C.brand,
       link: '/admin/products'
     },
     {
@@ -454,7 +484,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <PackageCheck size={20} />,
-      color: '#10b981',
+      color: C.success,
       link: '/admin/products'
     },
     {
@@ -463,7 +493,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: false,
       icon: <PackageX size={20} />,
-      color: '#ef4444',
+      color: C.danger,
       link: '/admin/products'
     },
     {
@@ -472,7 +502,7 @@ const Dashboard = () => {
       trend: `${stats.review_trend > 0 ? '+' : ''}${stats.review_trend}%`,
       isUp: stats.review_trend >= 0,
       icon: <MessageSquare size={20} />,
-      color: '#8b5e3c',
+      color: C.brand,
       link: '/admin/reviews'
     },
     {
@@ -481,7 +511,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <Clock size={20} />,
-      color: '#f59e0b',
+      color: C.warning,
       link: '/admin/reviews'
     }
   ];
@@ -493,7 +523,7 @@ const Dashboard = () => {
       trend: `${stats.customer_trend > 0 ? '+' : ''}${stats.customer_trend}%`,
       isUp: stats.customer_trend >= 0,
       icon: <Users size={20} />,
-      color: '#3b82f6',
+      color: C.brand,
       link: '/admin/whatsapp-contacts'
     },
     {
@@ -505,7 +535,7 @@ const Dashboard = () => {
       trend: `${stats.enquiries_trend > 0 ? '+' : ''}${stats.enquiries_trend}%`,
       isUp: stats.enquiries_trend >= 0,
       icon: <ClipboardList size={20} />,
-      color: '#6366f1',
+      color: C.brand,
       link: '/admin/whatsapp-contacts?tab=enquiries'
     },
     {
@@ -514,7 +544,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <Inbox size={20} />,
-      color: '#0ea5e9',
+      color: C.accent,
       link: '/admin/whatsapp-contacts?tab=enquiries'
     },
     {
@@ -523,7 +553,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <Smartphone size={20} />,
-      color: '#22c55e',
+      color: C.success,
       link: '/admin/whatsapp-contacts?tab=whatsapp'
     },
     {
@@ -536,7 +566,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <TrendingUp size={20} />,
-      color: '#a855f7',
+      color: C.brand,
       link: '/admin/track-orders'
     },
     {
@@ -549,7 +579,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <Smartphone size={20} />,
-      color: '#22c55e',
+      color: C.success,
       link: '/admin/whatsapp-contacts?tab=whatsapp'
     }
   ];
@@ -561,7 +591,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <PackagePlus size={20} />,
-      color: '#64748b',
+      color: C.neutral,
       // TrackOrders only has 3 tabs (confirmed/delivered/cancelled) — Not
       // Started and In Production are both part of "confirmed" there, so
       // they share this same link. Not a gap: that page just doesn't
@@ -574,7 +604,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: true,
       icon: <Factory size={20} />,
-      color: '#3b82f6',
+      color: C.accent,
       link: '/admin/track-orders?tab=confirmed'
     },
     {
@@ -583,7 +613,7 @@ const Dashboard = () => {
       trend: `${stats.order_trend > 0 ? '+' : ''}${stats.order_trend}%`,
       isUp: stats.order_trend >= 0,
       icon: <ShoppingCart size={20} />,
-      color: '#10b981',
+      color: C.brand,
       link: '/admin/track-orders?tab=confirmed'
     },
     {
@@ -592,7 +622,7 @@ const Dashboard = () => {
       trend: `${stats.delivery_trend > 0 ? '+' : ''}${stats.delivery_trend}%`,
       isUp: stats.delivery_trend >= 0,
       icon: <Truck size={20} />,
-      color: '#f59e0b',
+      color: C.success,
       link: '/admin/track-orders?tab=delivered'
     },
     {
@@ -601,7 +631,7 @@ const Dashboard = () => {
       trend: '+0%',
       isUp: false,
       icon: <CircleX size={20} />,
-      color: '#ef4444',
+      color: C.danger,
       link: '/admin/track-orders?tab=cancelled'
     }
   ];
@@ -618,32 +648,11 @@ const Dashboard = () => {
   // Same 4 pipeline stages as the Product Status bars, colored to match
   // their card counterparts, for the pie chart.
   const pipelineColors = {
-    'Not Started': '#64748b',
-    'In Production': '#3b82f6',
-    'Delivered': '#f59e0b',
-    'Cancelled': '#ef4444'
+    'Not Started': C.neutral,
+    'In Production': C.accent,
+    'Delivered': C.success,
+    'Cancelled': C.danger
   };
-
-  // Same look as the original top-right "All Time" dropdown, just
-  // recolored to match each section's eyebrow accent.
-  const filterSelectStyle = (bg) => ({
-    padding: '6px 26px 6px 12px',
-    background: bg,
-    color: 'white',
-    border: 'none',
-    borderRadius: '8px',
-    cursor: 'pointer',
-    fontWeight: 600,
-    fontSize: '13px',
-    marginLeft: 'auto',
-    appearance: 'none',
-    WebkitAppearance: 'none',
-    MozAppearance: 'none',
-    backgroundImage: 'url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E")',
-    backgroundRepeat: 'no-repeat',
-    backgroundPosition: 'right 8px top 50%',
-    backgroundSize: '9px auto'
-  });
 
   const PeriodFilterOptions = () => (
     <>
@@ -677,7 +686,7 @@ const Dashboard = () => {
     <div className="dashboard-loading">
       <div className="loader-content">
         <div className="pulse-loader"></div>
-        <span>Preparing your dashboard...</span>
+        <span>Loading dashboard…</span>
       </div>
     </div>
   );
@@ -699,16 +708,18 @@ const Dashboard = () => {
           <span className="dash-eyebrow">General</span>
           <span className="dash-section-sub">Business at a glance</span>
           <select
+            aria-label="General: period"
             value={generalFilter}
             onChange={(e) => setGeneralFilter(e.target.value)}
-            style={filterSelectStyle('#7c3aed')}
+            className="dash-filter dash-filter--first"
           >
             <PeriodFilterOptions />
           </select>
           <select
+            aria-label="General: month"
             value={generalMonth}
             onChange={(e) => setGeneralMonth(e.target.value)}
-            style={{ ...filterSelectStyle('#7c3aed'), marginLeft: '8px' }}
+            className="dash-filter"
           >
             <MonthFilterOptions />
           </select>
@@ -723,16 +734,18 @@ const Dashboard = () => {
           <span className="dash-eyebrow">Enquiries</span>
           <span className="dash-section-sub">Who's reaching out</span>
           <select
+            aria-label="Enquiries: period"
             value={enquiryFilter}
             onChange={(e) => setEnquiryFilter(e.target.value)}
-            style={filterSelectStyle('#10b981')}
+            className="dash-filter dash-filter--first"
           >
             <PeriodFilterOptions />
           </select>
           <select
+            aria-label="Enquiries: month"
             value={enquiryMonth}
             onChange={(e) => setEnquiryMonth(e.target.value)}
-            style={{ ...filterSelectStyle('#10b981'), marginLeft: '8px' }}
+            className="dash-filter"
           >
             <MonthFilterOptions />
           </select>
@@ -747,16 +760,18 @@ const Dashboard = () => {
           <span className="dash-eyebrow">Orders</span>
           <span className="dash-section-sub">What's being sold and fulfilled</span>
           <select
+            aria-label="Orders: period"
             value={orderFilter}
             onChange={(e) => setOrderFilter(e.target.value)}
-            style={filterSelectStyle('#f59e0b')}
+            className="dash-filter dash-filter--first"
           >
             <PeriodFilterOptions />
           </select>
           <select
+            aria-label="Orders: month"
             value={orderMonth}
             onChange={(e) => setOrderMonth(e.target.value)}
-            style={{ ...filterSelectStyle('#f59e0b'), marginLeft: '8px' }}
+            className="dash-filter"
           >
             <MonthFilterOptions />
           </select>
@@ -792,11 +807,11 @@ const Dashboard = () => {
               {trafficData.map((item, i) => (
                 <div className="traffic-bar-row" key={i}>
                   <div className="traffic-bar-label">
-                    <span className="dot" style={{ background: item.color }}></span>
+                    <span className="dot" style={{ background: CHANNEL_COLORS[item.name] || C.muted }}></span>
                     {item.name}
                   </div>
                   <div className="bar-bg">
-                    <div className="bar-fill" style={{ width: `${Math.max(item.value, 2)}%`, background: item.color }}></div>
+                    <div className="bar-fill" style={{ width: `${Math.max(item.value, 2)}%`, background: CHANNEL_COLORS[item.name] || C.muted }}></div>
                   </div>
                   <span className="traffic-bar-value">{item.value}%</span>
                 </div>
@@ -814,26 +829,26 @@ const Dashboard = () => {
                 <AreaChart data={analyticsData}>
                   <defs>
                     <linearGradient id="colorConfirmed" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.1} />
-                      <stop offset="95%" stopColor="#7c3aed" stopOpacity={0} />
+                      <stop offset="5%" stopColor={C.brand} stopOpacity={0.14} />
+                      <stop offset="95%" stopColor={C.brand} stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="colorPending" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.1} />
-                      <stop offset="95%" stopColor="#f59e0b" stopOpacity={0} />
+                      <stop offset="5%" stopColor={C.accent} stopOpacity={0.14} />
+                      <stop offset="95%" stopColor={C.accent} stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="colorCancelled" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#ef4444" stopOpacity={0.1} />
-                      <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
+                      <stop offset="5%" stopColor={C.danger} stopOpacity={0.1} />
+                      <stop offset="95%" stopColor={C.danger} stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#9ca3af', fontSize: 12 }} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fill: '#9ca3af', fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={C.grid} />
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={AXIS_TICK} />
+                  <YAxis axisLine={false} tickLine={false} tick={AXIS_TICK} />
                   <Tooltip />
-                  <Legend verticalAlign="top" height={36} iconType="circle" />
-                  <Area type="monotone" dataKey="Confirmed" stroke="#7c3aed" strokeWidth={3} fillOpacity={1} fill="url(#colorConfirmed)" animationDuration={1500} />
-                  <Area type="monotone" dataKey="Pending" stroke="#f59e0b" strokeWidth={3} fillOpacity={1} fill="url(#colorPending)" animationDuration={1800} />
-                  <Area type="monotone" dataKey="Cancelled" stroke="#ef4444" strokeWidth={3} fillOpacity={1} fill="url(#colorCancelled)" animationDuration={2000} />
+                  <Legend verticalAlign="top" height={36} iconType="circle" iconSize={9} formatter={legendText} />
+                  <Area type="monotone" dataKey="Confirmed" stroke={C.brand} strokeWidth={2.5} fillOpacity={1} fill="url(#colorConfirmed)" animationDuration={1500} />
+                  <Area type="monotone" dataKey="Pending" stroke={C.accent} strokeWidth={2.5} fillOpacity={1} fill="url(#colorPending)" animationDuration={1800} />
+                  <Area type="monotone" dataKey="Cancelled" stroke={C.danger} strokeWidth={2.5} fillOpacity={1} fill="url(#colorCancelled)" animationDuration={2000} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -849,11 +864,11 @@ const Dashboard = () => {
             <div className="chart-body">
               <ResponsiveContainer width="100%" height={260}>
                 <LineChart data={monthlyEnquiryTrend}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#9ca3af', fontSize: 12 }} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fill: '#9ca3af', fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={C.grid} />
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={AXIS_TICK} />
+                  <YAxis axisLine={false} tickLine={false} tick={AXIS_TICK} />
                   <Tooltip />
-                  <Line type="monotone" dataKey="total" name="Enquiries" stroke="#0ea5e9" strokeWidth={3} dot={{ r: 4, fill: '#0ea5e9' }} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="total" name="Enquiries" stroke={C.brand} strokeWidth={2.5} dot={{ r: 4, fill: C.brand }} activeDot={{ r: 6 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -877,11 +892,11 @@ const Dashboard = () => {
                     paddingAngle={3}
                   >
                     {productSalesData.map((entry, i) => (
-                      <Cell key={i} fill={pipelineColors[entry.name] || '#9ca3af'} />
+                      <Cell key={i} fill={pipelineColors[entry.name] || C.neutral} />
                     ))}
                   </Pie>
                   <Tooltip />
-                  <Legend verticalAlign="bottom" height={36} iconType="circle" />
+                  <Legend verticalAlign="bottom" height={36} iconType="circle" iconSize={9} formatter={legendText} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -894,11 +909,11 @@ const Dashboard = () => {
             <div className="chart-body">
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={categoryDistribution}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#9ca3af', fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={50} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fill: '#9ca3af', fontSize: 12 }} allowDecimals={false} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={C.grid} />
+                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ ...AXIS_TICK, fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={50} />
+                  <YAxis axisLine={false} tickLine={false} tick={AXIS_TICK} allowDecimals={false} />
                   <Tooltip />
-                  <Bar dataKey="count" name="Products" fill="#7c3aed" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="count" name="Products" fill={C.brand} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -930,7 +945,7 @@ const Dashboard = () => {
               <tbody>
                 {products.map((p, i) => (
                   <tr key={i}>
-                    <td><span style={{ fontWeight: 'bold', color: '#9ca3af', width: '30px', display: 'inline-block' }}>{i + 1}</span></td>
+                    <td><span className="dash-rank">{i + 1}</span></td>
                     <td className="product-info">
                       <img
                         src={getImageUrl(p.main_image)}
@@ -955,27 +970,10 @@ const Dashboard = () => {
             <div className="chart-header">
               <h3>Product Status</h3>
               <select
-                className="date-select"
+                className="dash-filter"
+                aria-label="Product status: period"
                 value={productStatusFilter}
                 onChange={(e) => setProductStatusFilter(e.target.value)}
-                style={{
-                  padding: '6px 28px 6px 12px',
-                  border: '1px solid #e5e7eb',
-                  borderRadius: '8px',
-                  fontSize: '13px',
-                  fontWeight: '600',
-                  color: '#374151',
-                  cursor: 'pointer',
-                  backgroundColor: '#fff',
-                  boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-                  appearance: 'none',
-                  WebkitAppearance: 'none',
-                  MozAppearance: 'none',
-                  backgroundImage: 'url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236b7280%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E")',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundPosition: 'right 10px top 50%',
-                  backgroundSize: '10px auto'
-                }}
               >
                 <option value="all">All Time</option>
                 <option value="yearly">Yearly</option>

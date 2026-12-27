@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Table, Button, Space, message, Modal, Tag, Input, Select } from 'antd';
+import { Table, Button, Space, message, Modal, Input, Select } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined, SearchOutlined, FilterOutlined, EyeOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { SITE_CONTENT } from '../../../constants/content';
@@ -72,40 +72,42 @@ const ProductList = () => {
         return `${base}${imgPath}`;
     };
 
-    const subCategories = ['All', ...new Set(products.map(p => p.sub_category_name))];
+    const subCategories = ['All', ...new Set(products.map(p => p.sub_category_name).filter(Boolean))];
 
     const columns = [
         {
-            title: 'Image',
-            dataIndex: 'main_image',
-            key: 'image',
-            render: (text) => (
-                <img
-                    src={getImageUrl(text)}
-                    alt="product"
-                    style={{ width: 50, height: 50, objectFit: 'cover', borderRadius: '4px' }}
-                    onError={(e) => {
-                        if (e.target.src !== 'https://via.placeholder.com/50x50?text=No+Image') {
-                            e.target.src = 'https://via.placeholder.com/50x50?text=No+Image';
-                        }
-                    }}
-                />
+            title: 'Product',
+            key: 'product',
+            render: (_, record) => (
+                <div className="pl-product-cell">
+                    <img
+                        src={getImageUrl(record.main_image)}
+                        alt=""
+                        className="pl-thumb"
+                        onError={(e) => {
+                            if (e.target.src !== 'https://via.placeholder.com/50x50?text=No+Image') {
+                                e.target.src = 'https://via.placeholder.com/50x50?text=No+Image';
+                            }
+                        }}
+                    />
+                    <div className="pl-product-text">
+                        <span className="pl-product-name">{record.name}</span>
+                        <span className={`pl-stock ${record.in_stock === false ? 'out' : 'in'}`}>
+                            {record.in_stock === false ? 'Out of stock' : 'In stock'}
+                        </span>
+                    </div>
+                </div>
             )
-        },
-        {
-            title: 'Product Name',
-            dataIndex: 'name',
-            key: 'name',
         },
         {
             title: 'Category',
             dataIndex: 'category_name',
             key: 'category',
             render: (text, record) => (
-                <Space direction="vertical" size={2}>
-                    <Tag color="gold">{text}</Tag>
-                    <small style={{ color: '#8c8c8c' }}>{record.sub_category_name}</small>
-                </Space>
+                <div className="pl-category-cell">
+                    <span className="pl-category">{text}</span>
+                    {record.sub_category_name && <span className="pl-subcategory">{record.sub_category_name}</span>}
+                </div>
             )
         },
         {
@@ -114,20 +116,19 @@ const ProductList = () => {
             key: 'material'
         },
         {
-            title: 'Created',
+            title: 'Added',
             dataIndex: 'created_at',
             key: 'created',
             render: (date) => new Date(date).toLocaleDateString()
         },
         {
-            title: 'Action',
+            title: 'Actions',
             key: 'action',
+            align: 'right',
             render: (_, record) => (
-                <Space size="middle">
+                <Space size={8}>
                     <Button
                         icon={<EyeOutlined />}
-                        size="small"
-                        className="view-btn"
                         onClick={() => {
                             setPreviewProduct(record);
                             setIsPreviewVisible(true);
@@ -136,16 +137,14 @@ const ProductList = () => {
                         View
                     </Button>
                     <Link to={`/admin/edit-product/${record.id}`}>
-                        <Button icon={<EditOutlined />} size="small">Edit</Button>
+                        <Button icon={<EditOutlined />}>Edit</Button>
                     </Link>
                     <Button
                         danger
                         icon={<DeleteOutlined />}
-                        size="small"
                         onClick={() => handleDelete(record.id)}
-                    >
-                        Delete
-                    </Button>
+                        aria-label={`Delete ${record.name}`}
+                    />
                 </Space>
             )
         },
@@ -159,52 +158,44 @@ const ProductList = () => {
 
     return (
         <div className="product-list-page">
-            <div className="list-container">
-                <header className="list-header">
-                    <div className="header-info">
-                        <span className="header-label">Inventory Overview</span>
-                        <h1 className="header-title">Our <em>Masterpieces</em></h1>
-                    </div>
-                    <Link to="/admin/add-products">
-                        <Button type="primary" icon={<PlusOutlined />} size="large" className="add-btn-premium">
-                            ADD NEW PRODUCT
-                        </Button>
-                    </Link>
-                </header>
-
-                <div className="list-actions">
-                    <div className="search-wrap">
-                        <Input
-                            placeholder="Search masterpieces..."
-                            prefix={<SearchOutlined />}
-                            onChange={(e) => setSearchText(e.target.value)}
-                            className="modern-input-search"
-                            size="large"
-                        />
-                    </div>
-                    <div className="filter-wrap">
-                        <Select
-                            defaultValue="All"
-                            className="modern-select-filter"
-                            style={{ width: 220 }}
-                            size="large"
-                            onChange={(val) => setSelectedSubCategory(val)}
-                            suffixIcon={<FilterOutlined />}
-                        >
-                            {subCategories.map(sub => (
-                                <Option key={sub} value={sub}>{sub}</Option>
-                            ))}
-                        </Select>
-                    </div>
+            <div className="adm-toolbar">
+                <div className="adm-toolbar-group pl-filters">
+                    <Input
+                        placeholder="Search products…"
+                        prefix={<SearchOutlined />}
+                        allowClear
+                        onChange={(e) => setSearchText(e.target.value)}
+                        className="pl-search"
+                    />
+                    <Select
+                        value={selectedSubCategory}
+                        className="pl-filter"
+                        onChange={(val) => setSelectedSubCategory(val)}
+                        suffixIcon={<FilterOutlined />}
+                        aria-label="Filter by sub-category"
+                    >
+                        {subCategories.map(sub => (
+                            <Option key={sub} value={sub}>{sub === 'All' ? 'All sub-categories' : sub}</Option>
+                        ))}
+                    </Select>
+                    <span className="pl-count">
+                        {loading ? '' : `${filteredProducts.length} of ${products.length} products`}
+                    </span>
                 </div>
+                <Link to="/admin/add-products">
+                    <Button type="primary" icon={<PlusOutlined />} size="large">Add Product</Button>
+                </Link>
+            </div>
 
+            <div className="list-container">
                 <Table
                     columns={columns}
                     dataSource={filteredProducts}
                     loading={loading}
                     rowKey="id"
-                    pagination={{ pageSize: 8 }}
-                    className="premium-table"
+                    pagination={{ pageSize: 10, showSizeChanger: false, hideOnSinglePage: true }}
+                    scroll={{ x: 'max-content' }}
+                    locale={{ emptyText: searchText || selectedSubCategory !== 'All' ? 'No products match your search.' : 'No products yet. Use “Add Product” to list one.' }}
                 />
 
                 <Modal

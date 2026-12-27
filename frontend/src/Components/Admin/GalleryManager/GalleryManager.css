@@ -1,0 +1,195 @@
+/* Admin → Gallery. Same look as the old Media / Making Video pages. */
+.gallery-intro {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gallery-card {
+    padding: 6px 22px 22px;
+}
+
+/* Tabs */
+.gallery-tabs .ant-tabs-tab:hover,
+.gallery-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: var(--adm-primary);
+}
+
+.gallery-tabs .ant-tabs-ink-bar {
+    background: var(--adm-primary);
+}
+
+.gallery-tab-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gallery-tab-count {
+    min-width: 22px;
+    padding: 0 7px;
+    border-radius: 11px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+}
+
+.gallery-tabs .ant-tabs-tab-active .gallery-tab-count {
+    background: rgba(var(--adm-primary-rgb), 0.1);
+    color: var(--adm-primary);
+}
+
+.gallery-tab-hint {
+    margin: 0 0 16px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.gallery-tab-hint .anticon {
+    color: var(--adm-primary);
+    margin-right: 4px;
+}
+
+/* Table */
+.gallery-table {
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gallery-thumb {
+    position: relative;
+    width: 120px;
+    height: 80px;
+    background: #f8fafc;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.gallery-thumb img,
+.gallery-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-thumb-badge {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    padding: 2px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.gallery-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 24px;
+    color: #ccc;
+}
+
+.gallery-thumb-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.gallery-details {
+    max-width: 350px;
+}
+
+.gallery-details-title {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.gallery-details-desc {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+}
+
+.gallery-file-link {
+    color: var(--adm-primary);
+}
+
+.gallery-yt-link {
+    color: #ff0000;
+    font-weight: 600;
+}
+
+.gallery-muted {
+    color: #999;
+}
+
+/* Upload / edit dialog */
+.gallery-form {
+    margin-top: 20px;
+}
+
+.gallery-form-actions {
+    text-align: right;
+    margin-top: 32px;
+}
+
+.gallery-form .gallery-cancel-btn {
+    border: none;
+}
+
+.gallery-form .gallery-submit-btn,
+.gallery-form .gallery-submit-btn:not(:disabled):hover {
+    background-color: var(--adm-primary);
+    border-color: var(--adm-primary);
+    padding: 0 24px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.gallery-form .gallery-submit-btn:not(:disabled):hover {
+    background-color: var(--adm-primary-dark);
+}
+
+@media (max-width: 768px) {
+    .gallery-card {
+        padding: 4px 14px 16px;
+    }
+
+    .gallery-actions {
+        width: 100%;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .gallery-actions .ant-btn {
+        width: 100%;
+    }
+
+    /* Fit all three tabs on a phone: drop the icons and the word
+       "Furniture" so nothing hides behind antd's "…" overflow menu. */
+    .gallery-tabs .ant-tabs-tab + .ant-tabs-tab {
+        margin-left: 18px;
+    }
+
+    .gallery-tab-label > .anticon,
+    .gallery-tab-long {
+        display: none;
+    }
+
+    .gallery-details {
+        max-width: 200px;
+    }
+}

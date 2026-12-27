@@ -20,7 +20,7 @@ const randomMessage = (name) => {
 
 // Each storefront has a single branch (see constants/sites.js), so the
 // auto-generated "I'm interested in <product>" message goes straight to it.
-const WhatsAppEnquiryButton = ({ productName, className, children, onContact }) => {
+const WhatsAppEnquiryButton = ({ productName, className, children, onContact, ariaLabel, title }) => {
   const handleClick = () => {
     const loc = SITE_CONTENT.locations[0];
     const text = encodeURIComponent(randomMessage(productName));
@@ -38,7 +38,7 @@ const WhatsAppEnquiryButton = ({ productName, className, children, onContact }) 
   };
 
   return (
-    <button type="button" className={className} onClick={handleClick}>
+    <button type="button" className={className} onClick={handleClick} aria-label={ariaLabel} title={title}>
       {children}
     </button>
   );

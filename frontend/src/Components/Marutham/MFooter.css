@@ -21,6 +21,7 @@
 .mt-footer-cta h2 {
   max-width: 620px;
   margin: 0;
+  text-wrap: balance;
   font-family: var(--mt-display);
   font-size: clamp(30px, 3.6vw, 44px);
   font-weight: 500;
@@ -30,6 +31,7 @@
 }
 
 .mt-footer-cta h2 em {
+  display: block;
   font-style: italic;
   font-weight: 400;
   color: #E6BE8F;
@@ -43,7 +45,7 @@
 
 .mt-footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.8fr 1.2fr;
+  grid-template-columns: 1.3fr 0.8fr 0.7fr 1.3fr;
   gap: 40px;
   padding: 56px 0 48px;
 }
@@ -87,6 +89,30 @@
   margin: 20px 0 0;
   font-size: 15px;
   line-height: 1.7;
+}
+
+/* Instagram / Facebook */
+.mt-footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.mt-footer-social a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  color: inherit;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-footer-social a:hover {
+  background: var(--mt-teak);
+  border-color: var(--mt-teak);
+  color: #fff;
 }
 
 .mt-footer-col h3 {
@@ -166,13 +192,34 @@
 
 @media (max-width: 1024px) {
   .mt-footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 40px 32px;
+  }
+
+  .mt-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .mt-footer-brand p {
+    max-width: 520px;
   }
 }
 
 @media (max-width: 640px) {
+  .mt-footer .mt-container {
+    width: calc(100% - 48px);
+  }
+
   .mt-footer-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
     padding: 48px 0 40px;
+    text-align: center;
+  }
+
+  .mt-footer-cta h2 {
+    max-width: none;
   }
 
   .mt-footer-cta-actions .mt-btn {
@@ -181,8 +228,9 @@
 
   .mt-footer-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 36px 20px;
+    gap: 40px 16px;
     padding: 44px 0 36px;
+    text-align: center;
   }
 
   .mt-footer-brand,
@@ -190,9 +238,70 @@
     grid-column: 1 / -1;
   }
 
+  .mt-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mt-footer-brand p {
+    margin-inline: auto;
+  }
+
+  .mt-footer-social {
+    justify-content: center;
+  }
+
+  .mt-footer-col ul {
+    justify-items: center;
+  }
+
+  /* Contact details: icon above each line, all centred */
+  .mt-footer-contact ul {
+    gap: 18px;
+  }
+
+  .mt-footer-contact li {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mt-footer-contact svg {
+    margin-top: 0;
+  }
+
   .mt-footer-bottom {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     padding-bottom: 96px;
+  }
+
+  .mt-footer-bottom > span:first-child {
+    text-wrap: balance;
+  }
+
+  .mt-footer-legal {
+    justify-content: center;
+  }
+
+  /* Bigger tap areas on phones. Padding grows the tappable box and the
+     matching negative margin cancels it out, so the links sit exactly
+     where they did. */
+  nav.mt-footer-col a {
+    padding: 5px 0;
+    margin: -5px 0;
+  }
+
+  .mt-footer-contact a,
+  .mt-footer-contact button {
+    padding: 3px 0;
+    margin: -3px 0;
+  }
+
+  .mt-footer-legal a {
+    padding: 4px;
+    margin: -4px;
   }
 }

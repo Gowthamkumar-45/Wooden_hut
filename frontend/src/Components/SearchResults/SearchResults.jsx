@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
-import { WhatsAppOutlined, ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftOutlined } from '@ant-design/icons';
 import { SITE_CONTENT } from '../../constants/content';
-import WhatsAppEnquiryButton from '../WhatsAppEnquiryButton/WhatsAppEnquiryButton';
+import ProductTileGrid from '../ProductTile/ProductTile';
 import './SearchResults.css';
 
 const SearchResults = () => {
@@ -12,18 +12,6 @@ const SearchResults = () => {
   
   // Get search query from URL params
   const query = new URLSearchParams(location.search).get('q') || '';
-
-  const logWhatsAppContact = async (productName, branch) => {
-    try {
-      await fetch(`${SITE_CONTENT.api.base}/api/whatsapp-contacts/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product_name: productName, branch })
-      });
-    } catch (err) {
-      console.error("Failed to log contact:", err);
-    }
-  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -46,16 +34,10 @@ const SearchResults = () => {
     if (query) {
       fetchSearchResults();
     } else {
+      setProducts([]);
       setLoading(false);
     }
   }, [query]);
-
-  const getImageUrl = (path) => {
-    if (!path) return 'https://via.placeholder.com/600x400?text=No+Image';
-    if (path.startsWith('http')) return path;
-    const base = SITE_CONTENT.api.base.endsWith('/') ? SITE_CONTENT.api.base.slice(0, -1) : SITE_CONTENT.api.base;
-    return `${base}${path.startsWith('/') ? path : `/${path}`}`;
-  };
 
   return (
     <div className="search-results-page">
@@ -65,11 +47,13 @@ const SearchResults = () => {
             <ArrowLeftOutlined /> Back to Home
           </Link>
           <h1 className="search-title">
-            Search Results for <em>"{query}"</em>
+            {query ? <>Results for <em>"{query}"</em></> : 'Search'}
           </h1>
-          <p className="search-meta">
-            We found {products.length} {products.length === 1 ? 'masterpiece' : 'masterpieces'} matching your search.
-          </p>
+          {query && !loading && (
+            <p className="search-meta">
+              {products.length} {products.length === 1 ? 'design' : 'designs'} found
+            </p>
+          )}
         </div>
       </section>
 
@@ -77,58 +61,23 @@ const SearchResults = () => {
         {loading ? (
           <div className="search-loader">
             <div className="premium-loader"></div>
-            <p>Searching our collections...</p>
+            <p>Searching our collections…</p>
           </div>
         ) : (
-          <div className="products-grid">
-            {products.length > 0 ? (
-              products.map(product => (
-                <div key={product.id} className="product-card">
-                  {/* Previously only the small "View Details" link below
-                      navigated — the image itself did nothing on click. */}
-                  <Link to={`/product/${product.slug}`} className="product-image-container">
-                    <img
-                      src={getImageUrl(product.main_image)}
-                      alt={product.name}
-                      onError={(e) => {
-                        e.target.src = 'https://via.placeholder.com/600x400?text=Masterpiece';
-                      }}
-                    />
-                    <div className={`product-badge ${!product.in_stock ? 'out-of-stock' : ''}`}>
-                      {product.in_stock ? (product.sub_category_name || 'Premium') : 'Out of Stock'}
-                    </div>
-                  </Link>
-                  <div className="product-details">
-                    <div className="product-mat">{product.material}</div>
-                    <h3 className="product-name">{product.name}</h3>
-                    <p className="product-brief">{product.description?.substring(0, 85)}...</p>
-                    <div className="product-card-footer">
-                      <Link to={`/product/${product.slug}`} className="product-btn view-details-btn">
-                        View Details <span>→</span>
-                      </Link>
-                       <WhatsAppEnquiryButton
-                        productName={product.name}
-                        className="product-btn whatsapp-btn"
-                        onContact={logWhatsAppContact}
-                      >
-                        <WhatsAppOutlined />
-                        Contact Us
-                      </WhatsAppEnquiryButton>
-                    </div>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="no-results-found">
-                <div className="no-data-icon">🔍</div>
-                <h3>No masterpieces matching "{query}"</h3>
-                <p>We couldn't find any products matching your search. Please try different keywords or browse our categories.</p>
-                <div className="no-results-actions">
-                    <Link to="/" className="search-action-btn">Return Home</Link>
-                </div>
+          products.length > 0 ? (
+            <ProductTileGrid key={query} products={products} />
+          ) : (
+            <div className="no-results-found">
+              <div className="no-data-icon">🔍</div>
+              <h3>{query ? <>No designs matching "{query}"</> : 'Search our collections'}</h3>
+              <p>{query
+                ? "Try a different word — for example sofa, cot, dining or door."
+                : "Search for a design by name — for example sofa, cot, dining or door."}</p>
+              <div className="no-results-actions">
+                <Link to="/" className="search-action-btn">Back to home</Link>
               </div>
-            )}
-          </div>
+            </div>
+          )
         )}
       </section>
     </div>

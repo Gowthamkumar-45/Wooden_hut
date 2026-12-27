@@ -1,0 +1,9 @@
+/* Half-filled star: gold on the left, the empty-star colour on the right.
+ * The empty colour is inherited from the stars' own colour, so this works
+ * with both the Reviews page and product page star styles. */
+.review-stars .half {
+    background: linear-gradient(90deg, #E0A526 50%, currentColor 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

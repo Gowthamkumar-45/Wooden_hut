@@ -8,6 +8,7 @@ import Media from './Components/Media/Media';
 import Reviews from './Components/Reviews/Reviews';
 import Contact from './Components/Contact/Contact';
 import SearchResults from './Components/SearchResults/SearchResults';
+import NotFound from './Components/NotFound/NotFound';
 import Footer from './Components/Footer/Footer';
 import FloatingContact from './Components/FloatingContact/FloatingContact';
 import MHeader from './Components/Marutham/MHeader';
@@ -24,8 +25,7 @@ import ProductList from './Components/Admin/ProductList/ProductList';
 import EditProduct from './Components/Admin/EditProduct/EditProduct';
 import ContactLogs from './Components/Admin/ContactLogs/ContactLogs';
 import TrackOrders from './Components/Admin/TrackOrders/TrackOrders';
-import MakingVideos from './Components/Admin/MakingVideos/MakingVideos';
-import MediaManager from './Components/Admin/MediaManager/MediaManager';
+import GalleryManager from './Components/Admin/GalleryManager/GalleryManager';
 import ReviewManagement from './Components/Admin/ReviewManagement/ReviewManagement';
 import CategoryManager from './Components/Admin/CategoryManager/CategoryManager';
 import UserManager from './Components/Admin/UserManager/UserManager';
@@ -128,17 +128,23 @@ function AppContent() {
                 <Route path="edit-product/:productId" element={<EditProduct />} />
                 <Route path="whatsapp-contacts" element={<ContactLogs />} />
                 <Route path="track-orders" element={<TrackOrders />} />
-                <Route path="making-videos" element={<MakingVideos />} />
-                <Route path="media" element={<MediaManager />} />
+                <Route path="gallery" element={<GalleryManager />} />
+                {/* Old links to the two pages Gallery replaced */}
+                <Route path="media" element={<Navigate to="/admin/gallery" replace />} />
+                <Route path="making-videos" element={<Navigate to="/admin/gallery?tab=making" replace />} />
                 <Route path="reviews" element={<ReviewManagement />} />
                 <Route path="users" element={<UserManager />} />
                 <Route path="help" element={<div>Help Center (Coming Soon)</div>} />
+                <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
               </Routes>
             </AdminLayout>
           ) : (
             <Navigate to="/login" />
           )
         } />
+
+        {/* Any other address */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
       {!isLoginPage && !isAdminRoute && <SiteFooter />}
       {!isLoginPage && !isAdminRoute && <FloatingContact />}

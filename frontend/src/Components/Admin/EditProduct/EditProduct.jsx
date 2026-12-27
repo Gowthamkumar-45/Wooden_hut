@@ -3,10 +3,9 @@ import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Form, Input, Button, Select, Upload, message, Spin } from 'antd';
-import { UploadOutlined, ArrowLeftOutlined } from '@ant-design/icons';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { ArrowLeft, Info, Box, Image as ImageIcon, Upload as UploadIcon, X } from 'lucide-react';
 import { SITE_CONTENT } from '../../../constants/content';
-import './EditProduct.css';
 
 const { Option } = Select;
 
@@ -22,6 +21,20 @@ const productSchema = yup.object().shape({
     in_stock: yup.boolean()
 });
 
+// Form field → key in currentImages (the photo already on the product).
+const PHOTO_SLOTS = [
+    { field: 'mainImage', current: 'main', label: 'Main photo' },
+    { field: 'gallery1', current: 'image2', label: 'Extra photo 1' },
+    { field: 'gallery2', current: 'image3', label: 'Extra photo 2' },
+    { field: 'gallery3', current: 'image4', label: 'Extra photo 3' },
+    { field: 'gallery4', current: 'image5', label: 'Extra photo 4' },
+];
+
+// Same "Label *" style as the Add Product page (antd puts the star first).
+const requiredMark = (label, { required }) => (
+    <>{label}{required && <span className="pf-req" aria-hidden="true">*</span>}</>
+);
+
 const EditProduct = () => {
     const { productId } = useParams();
     const navigate = useNavigate();
@@ -29,6 +42,8 @@ const EditProduct = () => {
     const [categories, setCategories] = useState([]);
     const [subCategoriesList, setSubCategoriesList] = useState([]);
     const [currentImages, setCurrentImages] = useState({});
+    // Local previews of photos picked in this session (not saved yet).
+    const [newPreviews, setNewPreviews] = useState({});
 
     const { handleSubmit, control, reset, watch, setValue, getValues, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(productSchema)
@@ -127,7 +142,7 @@ const EditProduct = () => {
             });
 
             if (response.ok) {
-                message.success("Masterpiece updated successfully!");
+                message.success("Product updated.");
                 navigate('/admin/products');
             } else {
                 message.error("Failed to update product.");
@@ -137,135 +152,160 @@ const EditProduct = () => {
         }
     };
 
-    if (loading) return <div className="detail-loader"><Spin size="large" /><span>Carving details...</span></div>;
+    const pickPhoto = (fieldName, info, onChange) => {
+        onChange(info);
+        const file = info.fileList?.[0]?.originFileObj;
+        const url = file ? URL.createObjectURL(file) : null;
+        setNewPreviews(prev => ({ ...prev, [fieldName]: url }));
+    };
+
+    const undoPhoto = (fieldName, onChange) => {
+        onChange(undefined);
+        setNewPreviews(prev => ({ ...prev, [fieldName]: null }));
+    };
+
+    if (loading) {
+        return (
+            <div className="product-form-page edit-product-page">
+                <div className="adm-loading"><Spin /><span>Loading product…</span></div>
+            </div>
+        );
+    }
 
     return (
-        <div className="edit-product-page">
-            <div className="edit-form-container">
-                <header className="edit-form-header">
-                    <Link to="/admin/products" className="edit-back-link">
-                        <ArrowLeftOutlined /> Back to Inventory
-                    </Link>
-                    <span className="edit-header-label">Edit Masterpiece</span>
-                    <h1 className="edit-header-title">Refine <em>Furniture</em></h1>
-                </header>
+        <div className="product-form-page edit-product-page">
+            <Link to="/admin/products" className="adm-back-link">
+                <ArrowLeft size={16} /> Back to products
+            </Link>
 
-                <Form layout="vertical" onFinish={handleSubmit(onSubmit)} className="edit-premium-form-card">
-                    <div className="edit-form-grid">
-                        <Form.Item label="Product Name *" className="full-width" validateStatus={errors.name ? "error" : ""} help={errors.name?.message}>
-                            <Controller name="name" control={control} render={({ field }) => <Input {...field} size="large" />} />
-                        </Form.Item>
+            <Form layout="vertical" onFinish={handleSubmit(onSubmit)} className="pf-layout" requiredMark={requiredMark}>
+                <div className="pf-main">
+                    <section className="adm-card">
+                        <h3 className="adm-card-title"><Info size={18} /> Basic information</h3>
+                        <div className="pf-grid">
+                            <Form.Item label="Product name" required className="pf-full" validateStatus={errors.name ? "error" : ""} help={errors.name?.message}>
+                                <Controller name="name" control={control} render={({ field }) => <Input {...field} />} />
+                            </Form.Item>
 
-                        <Form.Item label="Category *" validateStatus={errors.category ? "error" : ""} help={errors.category?.message}>
-                            <Controller name="category" control={control} render={({ field }) => (
-                                <Select {...field} size="large" placeholder="Select Category">
-                                    {categories.map(cat => (
-                                        <Option key={cat.id} value={cat.id}>{cat.name}</Option>
-                                    ))}
-                                </Select>
-                            )} />
-                        </Form.Item>
+                            <Form.Item label="Category" required validateStatus={errors.category ? "error" : ""} help={errors.category?.message}>
+                                <Controller name="category" control={control} render={({ field }) => (
+                                    <Select {...field} placeholder="Select category">
+                                        {categories.map(cat => (
+                                            <Option key={cat.id} value={cat.id}>{cat.name}</Option>
+                                        ))}
+                                    </Select>
+                                )} />
+                            </Form.Item>
 
-                        <Form.Item label="Sub-Category *" validateStatus={errors.subCategory ? "error" : ""} help={errors.subCategory?.message}>
-                            <Controller name="subCategory" control={control} render={({ field }) => (
-                                <Select {...field} size="large" placeholder="Select Sub-Category">
-                                    {subCategoriesList.map(sub => (
-                                        <Option key={sub.id} value={sub.id}>{sub.name}</Option>
-                                    ))}
-                                </Select>
-                            )} />
-                        </Form.Item>
+                            <Form.Item label="Sub-category" required validateStatus={errors.subCategory ? "error" : ""} help={errors.subCategory?.message}>
+                                <Controller name="subCategory" control={control} render={({ field }) => (
+                                    <Select {...field} placeholder="Select sub-category">
+                                        {subCategoriesList.map(sub => (
+                                            <Option key={sub.id} value={sub.id}>{sub.name}</Option>
+                                        ))}
+                                    </Select>
+                                )} />
+                            </Form.Item>
 
-                        <Form.Item label="Material *" validateStatus={errors.material ? "error" : ""} help={errors.material?.message}>
-                            <Controller name="material" control={control} render={({ field }) => <Input {...field} size="large" />} />
-                        </Form.Item>
+                            <Form.Item label="Description" required className="pf-full" validateStatus={errors.description ? "error" : ""} help={errors.description?.message}>
+                                <Controller name="description" control={control} render={({ field }) => <Input.TextArea {...field} rows={5} />} />
+                            </Form.Item>
+                        </div>
+                    </section>
 
-                        <Form.Item label="Color/Finish *" validateStatus={errors.color ? "error" : ""} help={errors.color?.message}>
-                            <Controller name="color" control={control} render={({ field }) => <Input {...field} size="large" />} />
-                        </Form.Item>
+                    <section className="adm-card">
+                        <h3 className="adm-card-title"><Box size={18} /> Specifications</h3>
+                        <div className="pf-grid">
+                            <Form.Item label="Material" required validateStatus={errors.material ? "error" : ""} help={errors.material?.message}>
+                                <Controller name="material" control={control} render={({ field }) => <Input {...field} placeholder="E.g. A Grade Teakwood" />} />
+                            </Form.Item>
 
-                        <Form.Item label="Dimensions" validateStatus={errors.dimensions ? "error" : ""} help={errors.dimensions?.message}>
-                            <Controller name="dimensions" control={control} render={({ field }) => <Input {...field} size="large" placeholder="E.g. 80 H X 35 W X 30 D" />} />
-                        </Form.Item>
+                            <Form.Item label="Colour / finish" required validateStatus={errors.color ? "error" : ""} help={errors.color?.message}>
+                                <Controller name="color" control={control} render={({ field }) => <Input {...field} placeholder="E.g. Walnut Finish" />} />
+                            </Form.Item>
 
-                        <Form.Item label="Storage *" validateStatus={errors.storage ? "error" : ""} help={errors.storage?.message}>
-                            <Controller name="storage" control={control} render={({ field }) => <Input {...field} placeholder="E.g. Side drawers" size="large" />} />
-                        </Form.Item>
+                            <Form.Item label="Dimensions" validateStatus={errors.dimensions ? "error" : ""} help={errors.dimensions?.message}>
+                                <Controller name="dimensions" control={control} render={({ field }) => <Input {...field} placeholder="E.g. 80 H X 35 W X 30 D" />} />
+                            </Form.Item>
 
-                        <Form.Item label="Description *" validateStatus={errors.description ? "error" : ""} help={errors.description?.message} className="full-width">
-                            <Controller name="description" control={control} render={({ field }) => <Input.TextArea {...field} rows={4} />} />
-                        </Form.Item>
+                            <Form.Item label="Storage" required validateStatus={errors.storage ? "error" : ""} help={errors.storage?.message}>
+                                <Controller name="storage" control={control} render={({ field }) => <Input {...field} placeholder="E.g. Side drawers" />} />
+                            </Form.Item>
+                        </div>
+                    </section>
+                </div>
 
-                        <Form.Item label="Inventory Status *" validateStatus={errors.in_stock ? "error" : ""} help={errors.in_stock?.message} className="full-width">
-                            <Controller name="in_stock" control={control} render={({ field }) => (
-                                <Select {...field} size="large">
-                                    <Option value={true}>In Stock (Publicly Available)</Option>
-                                    <Option value={false}>Out of Stock (Hidden/Badge)</Option>
-                                </Select>
-                            )} />
-                        </Form.Item>
+                <aside className="pf-side">
+                    <section className="adm-card">
+                        <h3 className="adm-card-title"><ImageIcon size={18} /> Photos</h3>
+                        <p className="pf-hint">Click a photo to replace it. Changes are saved when you press <strong>Save changes</strong>. .webp files only.</p>
 
-                        <div className="edit-imagery-section full-width">
-                            <h3 className="edit-section-title">Product Imagery</h3>
-                            <p className="edit-section-desc">Manage your masterpiece's visuals. Click on any image box to update it with a new file.</p>
-
-                            <div className="edit-images-wrapper">
-                                <div className="edit-image-row">
-                                    <label className="edit-row-label">MAIN IMAGE</label>
-                                    <Controller name="mainImage" control={control} render={({ field }) => (
-                                        <Upload {...field} accept=".webp" listType="picture" maxCount={1} beforeUpload={() => false} onChange={(info) => field.onChange(info)} showUploadList={true} className="full-card-upload">
-                                            <div className="edit-image-card-box clickable">
-                                                <div className="edit-current-preview">
-                                                    {currentImages.main ? (
-                                                        <img src={currentImages.main} alt="Current" />
-                                                    ) : (
-                                                        <div className="no-image-placeholder">No Image</div>
-                                                    )}
-                                                </div>
-                                                <div className="upload-hint">
-                                                    <UploadOutlined />
-                                                    <span>Click to Replace (.webp only)</span>
-                                                </div>
-                                            </div>
-                                        </Upload>
-                                    )} />
-                                </div>
-
-                                <div className="gallery-scroller">
-                                    {[1, 2, 3, 4].map(idx => (
-                                        <div key={idx} className="edit-image-row">
-                                            <label className="edit-row-label">{`GALLERY IMAGE ${idx}`}</label>
-                                            <Controller name={`gallery${idx}`} control={control} render={({ field }) => (
-                                                <Upload {...field} accept=".webp" listType="picture" maxCount={1} beforeUpload={() => false} onChange={(info) => field.onChange(info)} showUploadList={true} className="full-card-upload">
-                                                    <div className="edit-image-card-box clickable small-card">
-                                                        <div className="edit-current-preview">
-                                                            {currentImages[`image${idx + 1}`] ? (
-                                                                <img src={currentImages[`image${idx + 1}`]} alt={`Gallery ${idx}`} />
-                                                            ) : (
-                                                                <div className="no-image-placeholder">Empty</div>
-                                                            )}
-                                                        </div>
-                                                        <div className="upload-hint mini">
-                                                            <UploadOutlined />
-                                                            <span>.webp only</span>
-                                                        </div>
+                        <div className="pf-photos">
+                            {PHOTO_SLOTS.map(slot => (
+                                <div key={slot.field} className={`pf-photo ${slot.field === 'mainImage' ? 'pf-photo-main' : ''}`}>
+                                    <Controller name={slot.field} control={control} render={({ field }) => {
+                                        const src = newPreviews[slot.field] || currentImages[slot.current];
+                                        return (
+                                            <>
+                                                <Upload
+                                                    accept=".webp"
+                                                    maxCount={1}
+                                                    beforeUpload={() => false}
+                                                    showUploadList={false}
+                                                    onChange={(info) => pickPhoto(slot.field, info, field.onChange)}
+                                                    className="pf-photo-upload"
+                                                >
+                                                    <div className={`pf-photo-box ${src ? 'has-image' : ''}`} title={slot.label} aria-label={src ? `Replace ${slot.label.toLowerCase()}` : `Add ${slot.label.toLowerCase()}`}>
+                                                        {src ? (
+                                                            <>
+                                                                <img src={src} alt={slot.label} />
+                                                                <span className="pf-photo-overlay"><UploadIcon size={13} /> Replace</span>
+                                                            </>
+                                                        ) : (
+                                                            <span className="pf-photo-empty">
+                                                                <ImageIcon size={slot.field === 'mainImage' ? 24 : 18} />
+                                                                {slot.field === 'mainImage' && <span>Add main photo</span>}
+                                                            </span>
+                                                        )}
                                                     </div>
                                                 </Upload>
-                                            )} />
-                                        </div>
-                                    ))}
+                                                {newPreviews[slot.field] && (
+                                                    <>
+                                                        <span className="pf-photo-badge">New</span>
+                                                        <button
+                                                            type="button"
+                                                            className="pf-photo-undo"
+                                                            aria-label={`Undo new ${slot.label.toLowerCase()}`}
+                                                            title="Undo"
+                                                            onClick={() => undoPhoto(slot.field, field.onChange)}
+                                                        >
+                                                            <X size={14} />
+                                                        </button>
+                                                    </>
+                                                )}
+                                            </>
+                                        );
+                                    }} />
                                 </div>
-                            </div>
+                            ))}
                         </div>
-                    </div>
+                    </section>
 
-                    <div className="edit-submit-bar">
-                        <Button type="primary" htmlType="submit" size="large" className="edit-save-btn" loading={isSubmitting}>
-                            SAVE CHANGES
+                    <section className="adm-card pf-publish">
+                        <Form.Item label="Availability" validateStatus={errors.in_stock ? "error" : ""} help={errors.in_stock?.message}>
+                            <Controller name="in_stock" control={control} render={({ field }) => (
+                                <Select {...field}>
+                                    <Option value={true}>In stock (shown as available)</Option>
+                                    <Option value={false}>Out of stock (shows a badge)</Option>
+                                </Select>
+                            )} />
+                        </Form.Item>
+                        <Button type="primary" htmlType="submit" size="large" block loading={isSubmitting}>
+                            Save changes
                         </Button>
-                    </div>
-                </Form>
-            </div>
+                    </section>
+                </aside>
+            </Form>
         </div>
     );
 };

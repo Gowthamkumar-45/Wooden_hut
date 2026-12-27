@@ -179,8 +179,14 @@ const MHeader = () => {
                             <Search size={19} />
                         </button>
                         {isAdmin && (
-                            <Link to="/admin/dashboard" onClick={exitPreview} className="mt-btn mt-btn-outline mt-btn-sm mt-header-cta">
-                                <LayoutDashboard size={16} /> Dashboard
+                            <Link
+                                to="/admin/dashboard"
+                                onClick={exitPreview}
+                                className="mt-icon-btn mt-header-cta"
+                                aria-label="Back to admin dashboard"
+                                title="Admin dashboard"
+                            >
+                                <LayoutDashboard size={19} />
                             </Link>
                         )}
                         <button type="button" className="mt-icon-btn mt-menu-btn" aria-label="Open menu" onClick={() => setDrawerOpen(true)}>

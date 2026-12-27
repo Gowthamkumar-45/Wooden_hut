@@ -48,6 +48,7 @@ const Footer = () => {
               <li><a href="/category/bedroom">Bedroom Furniture</a></li>
               <li><a href="/category/office">Office Solutions</a></li>
               <li><a href="/category/doors-and-windows">Doors & Windows</a></li>
+              <li><a href="/category/photo-frames">Photo Frames</a></li>
               <li><a href="/category/kalyanam-seervarisai">Kalyanam Seervarisai</a></li>
             </ul>
           </div>

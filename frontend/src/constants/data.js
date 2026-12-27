@@ -266,7 +266,7 @@ export const categoryData = {
   'timber-supply': {
     name: 'Timber Supply',
     accentName: 'Raw',
-    heroImage: 'https://images.unsplash.com/photo-1603380353725-f8a4d39cc41e?w=1600&q=80&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1783779858962-5ec92319583c?w=1600&q=80&fit=crop',
     label: 'Premium Wood',
     description: 'Ethically sourced, high-quality timber for all your construction and furniture needs. Hand-selected for durability and grain quality.',
     products: []
@@ -282,7 +282,7 @@ export const categoryData = {
   'wood-finishing': {
     name: 'Wood Finishing',
     accentName: 'Master',
-    heroImage: 'https://images.unsplash.com/photo-1581539250439-c96689b516dd?w=1600&q=80&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1779031242515-205111711b23?w=1600&q=80&fit=crop',
     label: 'Surface Perfection',
     description: 'Expert polishing, painting, and preservation services to give your old furniture a second life and a brilliant shine.',
     products: []

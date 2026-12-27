@@ -26,6 +26,8 @@ const SITES = {
             header: "/Woodenhut_logo_transparent.png",
             footer: "/Woodenhut_logo.jpeg"
         },
+        // Name and icon used when the site is added to a phone's home screen.
+        manifest: "/manifest.json",
         brand: {
             ...SHARED_BRAND,
             name: "Sri Sabari Saw Mill",
@@ -36,6 +38,10 @@ const SITES = {
             emails: ["Srisabarisawmill1987@gmail.com"],
             phones: ["+91 73053 52192"],
             whatsapp: "917305352192"
+        },
+        social: {
+            instagram: "https://www.instagram.com/srisabarisawmill1987/",
+            facebook: "https://www.facebook.com/sri.s.mill"
         },
         location: {
             id: 'tanjavur',
@@ -57,6 +63,7 @@ const SITES = {
             header: "/marutham_logo.jpg",
             footer: "/marutham_logo.jpg"
         },
+        manifest: "/manifest-marutham.json",
         // Marutham's own typefaces (theme.css --font-display / --font-body).
         fontStylesheet: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&display=swap",
         brand: {
@@ -69,6 +76,10 @@ const SITES = {
             emails: ["Onlinemarutham@gmail.com"],
             phones: ["+91 87878 00400"],
             whatsapp: "919600913011"
+        },
+        social: {
+            instagram: "https://www.instagram.com/maruthamtimbers/",
+            facebook: "https://www.facebook.com/MaruthamTimbers"
         },
         location: {
             id: 'coimbatore',

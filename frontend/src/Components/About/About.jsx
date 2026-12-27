@@ -7,24 +7,29 @@ const About = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
 
+        const elements = document.querySelectorAll('.animate-on-scroll');
+
+        // Old browsers without IntersectionObserver: just show everything.
+        if (!('IntersectionObserver' in window)) {
+            elements.forEach(el => el.classList.add('is-visible'));
+            return undefined;
+        }
+
+        // Each block slides in once and then stays. (It used to hide again
+        // whenever it left the screen, so scrolling back up showed blank
+        // space until it re-animated.)
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
-                } else {
-                    entry.target.classList.remove('is-visible');
+                    observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-        const elements = document.querySelectorAll('.animate-on-scroll');
         elements.forEach(el => observer.observe(el));
 
-        return () => {
-            elements.forEach(el => {
-                if(el) observer.unobserve(el);
-            });
-        };
+        return () => observer.disconnect();
     }, []);
 
     return (

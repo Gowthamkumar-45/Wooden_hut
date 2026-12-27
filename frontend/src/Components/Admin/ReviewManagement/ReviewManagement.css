@@ -20,15 +20,14 @@
 }
 
 .review-mgmt-page .icon-btn.approve-btn {
-    background: #22c55e !important; /* Solid Emerald Green */
+    background: var(--adm-success, #15803D) !important;
     color: white !important;
     border: none !important;
-    font-weight: 800 !important;
+    font-weight: 600 !important;
 }
 
 .review-mgmt-page .icon-btn.approve-btn:hover {
-    background: #059669 !important;
-    transform: translateY(-2px);
+    background: #166534 !important;
 }
 
 .review-mgmt-page .icon-btn.unapprove-btn {

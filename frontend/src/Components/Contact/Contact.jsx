@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Form, Input, Button, message } from 'antd';
 import { SITE_CONTENT } from '../../constants/content';
+import { InstagramIcon, FacebookIcon } from '../SocialIcons/SocialIcons';
 import './Contact.css';
 
 // ✅ Yup Schema for Contact Form
@@ -42,9 +44,21 @@ const Contact = () => {
         }
     });
 
+    // "Get a free quote" links here as /contact#get-in-touch: scroll down
+    // to the form. The short wait lets the app's own scroll-to-top on page
+    // change happen first. Any other visit starts at the top as before.
+    const routerLocation = useLocation();
     useEffect(() => {
-        window.scrollTo(0, 0);
-    }, []);
+        if (routerLocation.hash !== '#get-in-touch') {
+            window.scrollTo(0, 0);
+            return undefined;
+        }
+        const timer = setTimeout(() => {
+            const form = document.getElementById('get-in-touch');
+            if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+        return () => clearTimeout(timer);
+    }, [routerLocation.hash, routerLocation.key]);
 
     const onSubmit = async (data) => {
         try {
@@ -127,6 +141,18 @@ const Contact = () => {
                             ))}
                         </div>
 
+                        <div className="info-group contact-social">
+                            <span className="info-label">Follow us</span>
+                            <div className="contact-social-links">
+                                <a href={SITE_CONTENT.social.instagram} target="_blank" rel="noopener noreferrer" className="contact-social-link">
+                                    <InstagramIcon size={20} /> Instagram
+                                </a>
+                                <a href={SITE_CONTENT.social.facebook} target="_blank" rel="noopener noreferrer" className="contact-social-link">
+                                    <FacebookIcon size={20} /> Facebook
+                                </a>
+                            </div>
+                        </div>
+
                         <div className="location-divider"></div>
 
                         {SITE_CONTENT.locations.map((loc) => (
@@ -149,7 +175,7 @@ const Contact = () => {
 
                     {/* RIGHT SIDE: CONTACT FORM */}
                     <div className="contact-form-section">
-                        <div className="form-card">
+                        <div className="form-card" id="get-in-touch">
                             <h2 className="form-title">Get In Touch</h2>
                             <p className="form-subtitle">Have a question or looking for a custom piece? Send us a message and our team will get back to you shortly.</p>
 

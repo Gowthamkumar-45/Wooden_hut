@@ -1,0 +1,308 @@
+/* Product cards on the category, search and product pages (ProductTile.jsx).
+   Same look as the home page's "Our Collections" cards, using the shared
+   --mt-* variables (marutham.css): brown and gold on Sri Sabari, navy and
+   teak on Marutham. */
+
+.pt-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pt-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--mt-line);
+  border-radius: 20px;
+  background: var(--mt-white);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mt-shadow);
+}
+
+.pt-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--mt-paper);
+}
+
+.pt-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pt-card:hover .pt-media img {
+  transform: scale(1.05);
+}
+
+.pt-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--mt-paper);
+  color: var(--mt-placeholder);
+}
+
+.pt-placeholder small {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pt-chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font-family: var(--mt-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mt-navy);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pt-chip--out {
+  background: #B42318;
+  color: #fff;
+}
+
+.pt-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+}
+
+.pt-meta {
+  margin: 0;
+  font-family: var(--mt-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mt-teak);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pt-name {
+  margin: 0;
+  font-family: var(--mt-display);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Cormorant (Sri Sabari's display face) runs small and light */
+html[data-site="sri-sabari"] .pt-name {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.pt-name a {
+  color: var(--mt-ink);
+  text-decoration: none;
+}
+
+.pt-name a:hover {
+  color: var(--mt-teak);
+}
+
+.pt-desc {
+  margin: 2px 0 0;
+  font-family: var(--mt-body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mt-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pt-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  font-family: var(--mt-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mt-navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pt-link:hover {
+  color: var(--mt-teak);
+}
+
+.pt-wa {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #25D366;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pt-wa:hover {
+  background: #1DB954;
+  transform: scale(1.06);
+}
+
+/* "Showing 12 of 40 designs" + "Show 12 more" */
+.pt-more {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pt-more-count {
+  margin: 0;
+  font-family: var(--mt-body);
+  font-size: 14px;
+  color: var(--mt-muted);
+}
+
+.pt-more-btn {
+  min-height: 48px;
+  padding: 0 32px;
+  border: 1.5px solid var(--mt-navy);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--mt-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mt-navy);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pt-more-btn:hover {
+  background: var(--mt-navy);
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .pt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .pt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Phones: two compact cards per row. */
+@media (max-width: 560px) {
+  .pt-grid {
+    gap: 12px;
+  }
+
+  .pt-card {
+    border-radius: 16px;
+  }
+
+  .pt-card:hover {
+    transform: none;
+  }
+
+  .pt-chip {
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+
+  .pt-body {
+    gap: 4px;
+    padding: 12px 12px 14px;
+  }
+
+  .pt-meta {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .pt-name,
+  html[data-site="sri-sabari"] .pt-name {
+    font-size: 18px;
+  }
+
+  .pt-desc {
+    display: none;
+  }
+
+  .pt-actions {
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .pt-link {
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .pt-wa {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pt-more {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pt-link svg {
+    display: none;
+  }
+}
